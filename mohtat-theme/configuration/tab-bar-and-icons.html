@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-mode="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mht-search-index" content="../searchindex.js">
+  <meta name="mht-search-page" content="../search.html">
+  <meta name="mht-root" content="../index.html">
+  <meta name="mht-default-mode" content="auto">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Tab Bar and Icons (sherullah.png) — mohtat-sphinx-theme</title>
+  <link rel="icon" type="image/png" href="../_static/sherullah.png">
+  <link rel="shortcut icon" type="image/png" href="../_static/sherullah.png">
+  <link rel="apple-touch-icon" href="../_static/sherullah.png">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('mohtat-theme-mode');
+        var mode = stored || "auto";
+        if (mode !== 'light' && mode !== 'dark' && mode !== 'auto') mode = 'auto';
+        var resolved = mode;
+        if (mode === 'auto') {
+          resolved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-mode', mode);
+        if (localStorage.getItem('mohtat-sidebar-collapsed') === 'true') {
+          document.documentElement.classList.add('mht-sidebar-is-collapsed');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../_static/css/tokens.css">
+  <link rel="stylesheet" href="../_static/css/layout.css">
+  <link rel="stylesheet" href="../_static/css/components.css">
+  <link rel="stylesheet" href="../_static/css/content.css">
+  <link rel="stylesheet" href="../_static/css/pygments.css">
+        <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+        <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=12dd5329" />
+  <style>
+    :root {
+      --mht-content-max-width: 860px;
+    }
+  </style>
+</head>
+<body class="mht-body">
+  <a class="mht-skip-link" href="#mht-main-content">Skip to main content</a>
+    <header class="mht-topbar" role="banner">
+  <div class="mht-topbar-inner">
+    <a class="mht-topbar-brand mht-topbar-home"
+       href="../index.html"
+       aria-label="Home"
+       title="Home">
+      <svg class="mht-topbar-home-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"></path>
+        <polyline points="9 21 9 12 15 12 15 21"></polyline>
+      </svg>
+    </a>
+      <nav class="mht-tabbar" aria-label="Primary tab bar">
+  <ul class="mht-tabbar-list"><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../index.html"
+           
+           >
+          <span class="mht-tabbar-label">Overview</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../getting-started/index.html"
+           
+           >
+          <span class="mht-tabbar-label">Getting Started</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link is-active"
+           href="index.html"
+           aria-current="page"
+           >
+          <span class="mht-tabbar-label">Configuration</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../layout-and-design/index.html"
+           
+           >
+          <span class="mht-tabbar-label">Layout</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../reference/index.html"
+           
+           >
+          <span class="mht-tabbar-label">Reference</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="https://buy.polar.sh/polar_cl_ZVPKcQiw1Vi5JfCYVJNGUa4co3gyNdMrZmc3Q20SZ6T"
+           
+           target="_blank" rel="noopener noreferrer">
+          <span class="mht-tabbar-label">Buy Theme</span>
+        </a>
+      </li>
+  </ul>
+</nav>
+  </div>
+</header>
+
+  <div class="mht-shell" id="mht-shell">
+    <aside class="mht-left-sidebar" id="mht-left-sidebar" aria-label="Documentation navigation">
+  <div class="mht-left-sidebar-inner">
+    <div class="mht-drawer-header">
+      <span class="mht-drawer-title">mohtat-sphinx-theme</span>
+      <button type="button" class="mht-icon-btn mht-drawer-close" data-mht-close-drawers aria-label="Close navigation">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="mht-sidebar-search">
+      <button type="button" class="mht-search-pill" data-mht-open-search aria-label="Search documentation (Command+K)">
+        <span class="mht-search-pill-left">
+          <svg class="mht-search-pill-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="mht-search-pill-text">Search</span>
+        </span>
+        <span class="mht-kbd-combo" aria-hidden="true">
+          <kbd class="mht-kbd" data-mht-mod-key>⌘</kbd>
+          <span class="mht-kbd-plus">+</span>
+          <kbd class="mht-kbd">K</kbd>
+        </span>
+      </button>
+    </div>
+
+    <nav class="mht-nav-tree" id="mht-nav-tree" aria-label="Main navigation">
+          <p class="caption" role="heading" aria-level="2"><span class="caption-text">MOHTAT SPHINX THEME</span></p>
+        <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started/quickstart.html">Quickstart</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Configuration</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="theme-options.html">Configuration &amp; <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> Reference</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Tab Bar and Icons (sherullah.png)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="navigation-and-search.html">Navigation and Search</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../layout-and-design/index.html">Layout &amp; Design</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../layout-and-design/responsive-breakpoints.html">Responsive Breakpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../layout-and-design/light-dark-modes.html">Light, Dark, and System Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../layout-and-design/content-components.html">Content Components</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/template-blocks.html">Template Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/css-tokens.html">CSS Custom Properties</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+  </div>
+</aside>
+
+    <div class="mht-main-column">
+      <div class="mht-toolbar">
+  <div class="mht-toolbar-left">
+    <button type="button"
+            class="mht-icon-btn mht-sidebar-toggle"
+            id="mht-sidebar-toggle"
+            aria-label="Toggle navigation sidebar"
+            aria-controls="mht-left-sidebar"
+            aria-expanded="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mht-toolbar-right">
+    <button type="button"
+            class="mht-icon-btn mht-fullscreen-toggle"
+            id="mht-fullscreen-toggle"
+            aria-label="Toggle fullscreen mode"
+            title="Toggle fullscreen mode">
+      <svg class="mht-icon-expand" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <polyline points="3 9 3 3 9 3"></polyline>
+        <polyline points="21 15 21 21 15 21"></polyline>
+      </svg>
+      <svg class="mht-icon-compress" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20"></polyline>
+        <polyline points="20 10 14 10 14 4"></polyline>
+        <polyline points="14 20 14 14 20 14"></polyline>
+        <polyline points="10 4 10 10 4 10"></polyline>
+      </svg>
+    </button>
+    <button type="button"
+            class="mht-icon-btn mht-theme-toggle"
+            id="mht-theme-toggle"
+            data-theme-mode="auto"
+            aria-label="Cycle color mode: auto, light, dark"
+            title="Color mode: System (auto)">
+      <svg class="mht-icon-theme mht-icon-theme-auto" data-theme-icon="auto" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+      </svg>
+      <svg class="mht-icon-theme mht-icon-theme-light" data-theme-icon="light" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <line x1="12" y1="2" x2="12" y2="4"></line>
+        <line x1="12" y1="20" x2="12" y2="22"></line>
+        <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+        <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+        <line x1="2" y1="12" x2="4" y2="12"></line>
+        <line x1="20" y1="12" x2="22" y2="12"></line>
+        <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+        <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+      </svg>
+      <svg class="mht-icon-theme mht-icon-theme-dark" data-theme-icon="dark" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+    <button type="button"
+            class="mht-icon-btn mht-mobile-search-btn"
+            data-mht-open-search
+            aria-label="Search documentation"
+            title="Search">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+    <button type="button"
+            class="mht-icon-btn mht-toc-toggle"
+            id="mht-toc-toggle"
+            aria-label="Toggle table of contents"
+            aria-controls="mht-right-sidebar"
+            aria-expanded="false"
+            title="Contents">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="8" y1="6" x2="20" y2="6"></line>
+        <line x1="8" y1="12" x2="20" y2="12"></line>
+        <line x1="8" y1="18" x2="20" y2="18"></line>
+        <circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"></circle>
+        <circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"></circle>
+        <circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </button>
+  </div>
+</div>
+
+      <main id="mht-main-content" class="mht-main" tabindex="-1">
+        <div class="mht-article-container">
+          <article class="mht-article" role="main">
+            
+  <section id="tab-bar-and-icons-sherullah-png">
+<h1>Tab Bar and Icons (sherullah.png)<a class="headerlink" href="#tab-bar-and-icons-sherullah-png" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">mohtat-sphinx-theme</span></code> bundles <code class="docutils literal notranslate"><span class="pre">sherullah.png</span></code> in its <code class="docutils literal notranslate"><span class="pre">static/</span></code> directory for browser tab favicons and optional in-page <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-bar::</span></code> components, while keeping the top navigation bar clean with a Home icon and text-only menu tabs.</p>
+<section id="browser-tab-favicon">
+<h2>1. Browser Tab Favicon<a class="headerlink" href="#browser-tab-favicon" title="Link to this heading">¶</a></h2>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">templates/layout.html</span></code> emits <code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">rel=&quot;icon&quot;&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">rel=&quot;shortcut</span> <span class="pre">icon&quot;&gt;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">rel=&quot;apple-touch-icon&quot;&gt;</span></code> pointing to <code class="docutils literal notranslate"><span class="pre">_static/sherullah.png</span></code> (or whichever filename is set in <code class="docutils literal notranslate"><span class="pre">tab_bar_icon</span></code>). Setting Sphinx’s <code class="docutils literal notranslate"><span class="pre">html_favicon</span></code> takes precedence over this default.</p>
+</section>
+<section id="top-header-navigation-bar">
+<h2>2. Top Header Navigation Bar<a class="headerlink" href="#top-header-navigation-bar" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">templates/partials/topbar.html</span></code> renders an inline SVG Home icon on the left linking to your root page (<code class="docutils literal notranslate"><span class="pre">master_doc</span></code>), and <code class="docutils literal notranslate"><span class="pre">templates/partials/tabbar.html</span></code> renders clean text-only menu tabs from <code class="docutils literal notranslate"><span class="pre">tab_bar_items</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">html_theme_options</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;show_topbar&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;show_tab_bar&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;tab_bar_items&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Overview&quot;</span><span class="p">,</span> <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;index&quot;</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Getting Started&quot;</span><span class="p">,</span> <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;getting-started/index&quot;</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Configuration&quot;</span><span class="p">,</span> <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;configuration/index&quot;</span><span class="p">},</span>
+    <span class="p">],</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>On desktop viewports, the Home icon sits on the left and the text-only tab bar aligns cleanly on the right of the dark top bar. On narrow mobile viewports, the tab bar remains compact and horizontally scrollable without wrapping or colliding with the toolbar below.</p>
+</section>
+<section id="in-page-content-tab-bars-show-tab-bar-icons">
+<h2>3. In-Page Content Tab Bars &amp; <code class="docutils literal notranslate"><span class="pre">show_tab_bar_icons</span></code><a class="headerlink" href="#in-page-content-tab-bars-show-tab-bar-icons" title="Link to this heading">¶</a></h2>
+<p>When <code class="docutils literal notranslate"><span class="pre">mohtat_sphinx_theme</span></code> is listed in <code class="docutils literal notranslate"><span class="pre">extensions</span></code>, you can use the <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-bar::</span></code> and <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-item::</span></code> directives directly inside reStructuredText pages:</p>
+<ul class="simple">
+<li><p><strong>Global toggle (``conf.py``)</strong>: Set <code class="docutils literal notranslate"><span class="pre">&quot;show_tab_bar_icons&quot;:</span> <span class="pre">True</span></code> (default) to display <code class="docutils literal notranslate"><span class="pre">tab_bar_icon</span></code> (<code class="docutils literal notranslate"><span class="pre">sherullah.png</span></code>) or per-tab <code class="docutils literal notranslate"><span class="pre">:icon:</span></code> images inside tab buttons. Set <code class="docutils literal notranslate"><span class="pre">&quot;show_tab_bar_icons&quot;:</span> <span class="pre">False</span></code> to render clean text-only in-page tab buttons globally while keeping the browser favicon active.</p></li>
+<li><p><strong>Per-directive override</strong>: Add <code class="docutils literal notranslate"><span class="pre">:no-icons:</span></code> to any individual <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-bar::</span></code> block to hide icons for that tab group even when <code class="docutils literal notranslate"><span class="pre">show_tab_bar_icons</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+</ul>
+<div class="mht-tabs" data-mht-tabs>
+<div class="mht-tabs-nav" role="tablist">
+<button type="button" class="mht-tab-btn is-active" role="tab" aria-selected="true" data-tab-index="0"><img class="mht-tab-icon" src="../_static/sherullah.png" alt="" width="16" height="16" loading="lazy"><span class="mht-tab-label">Desktop Layout</span></button>
+<button type="button" class="mht-tab-btn" role="tab" aria-selected="false" data-tab-index="1"><img class="mht-tab-icon" src="../_static/sherullah.png" alt="" width="16" height="16" loading="lazy"><span class="mht-tab-label">Mobile Layout</span></button>
+<button type="button" class="mht-tab-btn" role="tab" aria-selected="false" data-tab-index="2"><img class="mht-tab-icon" src="../_static/sherullah.png" alt="" width="16" height="16" loading="lazy"><span class="mht-tab-label">Custom Icon Override</span></button>
+</div>
+<div class="mht-tabs-panels">
+<div class="mht-tab-panel is-active" role="tabpanel" data-tab-panel="0">
+<p>Tab buttons display the <code class="docutils literal notranslate"><span class="pre">sherullah.png</span></code> avatar cleanly beside each tab label (when <code class="docutils literal notranslate"><span class="pre">show_tab_bar_icons</span></code> is enabled) and support <code class="docutils literal notranslate"><span class="pre">ArrowLeft</span></code> / <code class="docutils literal notranslate"><span class="pre">ArrowRight</span></code> keyboard navigation.</p>
+</div>
+<div class="mht-tab-panel" role="tabpanel" data-tab-panel="1" hidden>
+<p>The tab strip scrolls horizontally on narrow screens while preserving crisp borders and active bottom-underline indicators.</p>
+</div>
+<div class="mht-tab-panel" role="tabpanel" data-tab-panel="2" hidden>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">:icon:</span> <span class="pre">your-asset.png</span></code> on any individual <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-item::</span></code> to override the static icon for that tab alone.</p>
+</div>
+</div>
+</div>
+<section id="text-only-directive-example-no-icons">
+<h3>Text-Only Directive Example (<code class="docutils literal notranslate"><span class="pre">:no-icons:</span></code>)<a class="headerlink" href="#text-only-directive-example-no-icons" title="Link to this heading">¶</a></h3>
+<div class="mht-tabs mht-tabs-no-icons" data-mht-tabs>
+<div class="mht-tabs-nav" role="tablist">
+<button type="button" class="mht-tab-btn is-active" role="tab" aria-selected="true" data-tab-index="0"><span class="mht-tab-label">Global Setting</span></button>
+<button type="button" class="mht-tab-btn" role="tab" aria-selected="false" data-tab-index="1"><span class="mht-tab-label">Local Flag</span></button>
+</div>
+<div class="mht-tabs-panels">
+<div class="mht-tab-panel is-active" role="tabpanel" data-tab-panel="0">
+<p>Set <code class="docutils literal notranslate"><span class="pre">&quot;show_tab_bar_icons&quot;:</span> <span class="pre">False</span></code> in <code class="docutils literal notranslate"><span class="pre">html_theme_options</span></code> inside <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> to hide icons across every <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-bar::</span></code> on your site.</p>
+</div>
+<div class="mht-tab-panel" role="tabpanel" data-tab-panel="1" hidden>
+<p>Add <code class="docutils literal notranslate"><span class="pre">:no-icons:</span></code> to a single <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-bar::</span></code> directive to keep icons elsewhere while rendering text-only tabs for one section.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="directive-syntax">
+<h2>Directive Syntax<a class="headerlink" href="#directive-syntax" title="Link to this heading">¶</a></h2>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">tab-bar</span><span class="p">::</span>
+
+<span class="p">   ..</span> <span class="ow">tab-item</span><span class="p">::</span> First Tab
+      <span class="nc">:icon:</span> sherullah.png
+      <span class="nc">:selected:</span>
+
+      Content for the first tab.
+
+<span class="p">   ..</span> <span class="ow">tab-item</span><span class="p">::</span> Second Tab
+      <span class="nc">:icon:</span> sherullah.png
+
+      Content for the second tab.
+
+<span class="p">..</span> <span class="ow">tab-bar</span><span class="p">::</span>
+   <span class="nc">:no-icons:</span>
+
+<span class="p">   ..</span> <span class="ow">tab-item</span><span class="p">::</span> Text-Only Tab A
+      <span class="nc">:selected:</span>
+
+      Content without tab button icons.
+
+<span class="p">   ..</span> <span class="ow">tab-item</span><span class="p">::</span> Text-Only Tab B
+
+      More text-only content.
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </article>
+            <nav class="mht-prev-next" aria-label="Page navigation">
+  <a class="mht-pn-card mht-pn-prev" href="theme-options.html" rel="prev">
+    <span class="mht-pn-chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </span>
+    <span class="mht-pn-meta">
+      <span class="mht-pn-label">Previous</span>
+      <span class="mht-pn-title">Configuration &amp; <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> Reference</span>
+    </span>
+  </a>
+  <a class="mht-pn-card mht-pn-next" href="navigation-and-search.html" rel="next">
+    <span class="mht-pn-meta">
+      <span class="mht-pn-label">Next</span>
+      <span class="mht-pn-title">Navigation and Search</span>
+    </span>
+    <span class="mht-pn-chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </span>
+  </a>
+</nav>
+        </div>
+
+        <footer class="mht-footer" role="contentinfo">
+  <div class="mht-footer-inner">
+      <span class="mht-footer-author">By Mohtat Sphinx Theme</span>
+      <span class="mht-footer-copyright">© Copyright 2026 Sherullah Mohtat.</span>
+  </div>
+</footer>
+      </main>
+    </div>
+      <aside class="mht-right-sidebar" id="mht-right-sidebar" aria-label="On this page">
+  <div class="mht-right-sidebar-inner">
+    <div class="mht-toc-header">
+      <div class="mht-toc-title-row">
+        <svg class="mht-toc-title-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <circle cx="3.5" cy="6" r="1" fill="currentColor" stroke="none"></circle>
+          <circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"></circle>
+          <circle cx="3.5" cy="18" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span class="mht-toc-title-text">Contents</span>
+      </div>
+      <button type="button" class="mht-icon-btn mht-drawer-close" data-mht-close-drawers aria-label="Close contents">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mht-toc-nav" id="mht-toc-nav" aria-label="Table of contents">
+      <ul>
+<li><a class="reference internal" href="#">Tab Bar and Icons (sherullah.png)</a><ul>
+<li><a class="reference internal" href="#browser-tab-favicon">1. Browser Tab Favicon</a></li>
+<li><a class="reference internal" href="#top-header-navigation-bar">2. Top Header Navigation Bar</a></li>
+<li><a class="reference internal" href="#in-page-content-tab-bars-show-tab-bar-icons">3. In-Page Content Tab Bars &amp; <code class="docutils literal notranslate"><span class="pre">show_tab_bar_icons</span></code></a><ul>
+<li><a class="reference internal" href="#text-only-directive-example-no-icons">Text-Only Directive Example (<code class="docutils literal notranslate"><span class="pre">:no-icons:</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#directive-syntax">Directive Syntax</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+  </div>
+</aside>
+  </div>
+
+  <div class="mht-backdrop" id="mht-backdrop" aria-hidden="true"></div>
+    <div class="mht-search-modal" id="mht-search-modal" role="dialog" aria-modal="true" aria-labelledby="mht-search-modal-label" hidden>
+  <div class="mht-search-modal-backdrop" data-mht-close-search></div>
+  <div class="mht-search-modal-dialog">
+    <span id="mht-search-modal-label" class="mht-sr-only">Search documentation</span>
+    <form class="mht-search-modal-form" id="mht-search-modal-form" action="../search.html" method="get" role="search">
+      <div class="mht-search-modal-input-row">
+        <svg class="mht-search-modal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search"
+               name="q"
+               id="mht-search-modal-input"
+               class="mht-search-modal-input"
+               placeholder="Search..."
+               autocomplete="off"
+               aria-label="Search documentation">
+        <span class="mht-kbd-combo mht-search-modal-kbd" aria-hidden="true">
+          <kbd class="mht-kbd" data-mht-mod-key>⌘</kbd>
+          <span class="mht-kbd-plus">+</span>
+          <kbd class="mht-kbd">K</kbd>
+        </span>
+      </div>
+    </form>
+
+    <div class="mht-search-modal-results" id="mht-search-modal-results" hidden></div>
+  </div>
+</div>
+  <script src="../_static/js/theme.js" defer></script>
+</body>
+</html>

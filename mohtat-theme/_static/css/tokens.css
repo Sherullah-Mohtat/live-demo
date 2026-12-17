@@ -1,0 +1,144 @@
+/* ==========================================================================
+   mohtat-sphinx-theme — Design Tokens (Light & Dark Themes)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --mht-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --mht-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Layout Dimensions */
+  --mht-topbar-height: 42px;
+  --mht-toolbar-height: 48px;
+  --mht-sidebar-width: 268px;
+  --mht-toc-width: 244px;
+  --mht-content-max-width: 860px;
+
+  /* Light Palette (Default) */
+  --mht-bg: #ffffff;
+  --mht-bg-subtle: #f3f4f6;
+  --mht-bg-surface: #ffffff;
+  --mht-bg-table-head: #f8fafc;
+  --mht-bg-table-stripe: #f9fafb;
+
+  --mht-topbar-bg: #1c1e21;
+  --mht-topbar-text: #f9fafb;
+  --mht-topbar-muted: #cbd5e1;
+  --mht-topbar-tab-hover: rgba(255, 255, 255, 0.12);
+  --mht-topbar-tab-active: rgba(255, 255, 255, 0.18);
+
+  --mht-text: #1f2937;
+  --mht-text-strong: #111827;
+  --mht-text-muted: #4b5563;
+  --mht-text-subtle: #6b7280;
+
+  --mht-border: #e5e7eb;
+  --mht-border-strong: #d1d5db;
+
+  --mht-accent: #1d4ed8;
+  --mht-accent-hover: #1e40af;
+  --mht-accent-bar: #2563eb;
+  --mht-nav-hover-bg: #eef4ff;
+  --mht-nav-active-bg: #dbeafe;
+  --mht-toc-hover: #d97706;
+  --mht-mode-indicator: #f59e0b;
+  --mht-focus-ring: #3f3f46;
+  --mht-focus-ring-shadow: rgba(63, 63, 70, 0.2);
+
+  --mht-kbd-bg: #ffffff;
+  --mht-kbd-border: #d1d5db;
+  --mht-kbd-text: #4b5563;
+
+  --mht-code-bg: #f3f4f6;
+  --mht-code-border: #e5e7eb;
+  --mht-inline-code-bg: #f3f4f6;
+
+  --mht-backdrop: rgba(15, 23, 42, 0.48);
+  --mht-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --mht-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --mht-shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.25);
+
+  --mht-scrollbar-track: transparent;
+  --mht-scrollbar-thumb: rgba(100, 116, 139, 0.35);
+  --mht-scrollbar-thumb-hover: rgba(100, 116, 139, 0.55);
+
+  /* Admonitions */
+  --mht-note-bg: #eff6ff;
+  --mht-note-border: #2563eb;
+  --mht-tip-bg: #ecfdf5;
+  --mht-tip-border: #059669;
+  --mht-warn-bg: #fffbeb;
+  --mht-warn-border: #d97706;
+  --mht-danger-bg: #fef2f2;
+  --mht-danger-border: #dc2626;
+
+  /* Z-index layers */
+  --mht-z-toolbar: 20;
+  --mht-z-topbar: 40;
+  --mht-z-backdrop: 55;
+  --mht-z-drawer: 60;
+  --mht-z-modal: 80;
+
+  /* Radii */
+  --mht-radius-sm: 4px;
+  --mht-radius-md: 6px;
+  --mht-radius-lg: 8px;
+  --mht-radius-pill: 9999px;
+}
+
+html[data-theme="dark"] {
+  --mht-bg: #0d1117;
+  --mht-bg-subtle: #161b22;
+  --mht-bg-surface: #161b22;
+  --mht-bg-table-head: #161b22;
+  --mht-bg-table-stripe: #131820;
+
+  --mht-topbar-bg: #090c10;
+  --mht-topbar-text: #f0f6fc;
+  --mht-topbar-muted: #94a3b8;
+  --mht-topbar-tab-hover: rgba(255, 255, 255, 0.1);
+  --mht-topbar-tab-active: rgba(88, 166, 255, 0.2);
+
+  --mht-text: #e6edf3;
+  --mht-text-strong: #f8fafc;
+  --mht-text-muted: #9ca3af;
+  --mht-text-subtle: #8b949e;
+
+  --mht-border: #30363d;
+  --mht-border-strong: #484f58;
+
+  --mht-accent: #58a6ff;
+  --mht-accent-hover: #79c0ff;
+  --mht-accent-bar: #58a6ff;
+  --mht-nav-hover-bg: rgba(56, 139, 253, 0.12);
+  --mht-nav-active-bg: rgba(56, 139, 253, 0.22);
+  --mht-toc-hover: #f59e0b;
+  --mht-mode-indicator: #f59e0b;
+  --mht-focus-ring: #a1a1aa;
+  --mht-focus-ring-shadow: rgba(161, 161, 170, 0.25);
+
+  --mht-kbd-bg: #21262d;
+  --mht-kbd-border: #30363d;
+  --mht-kbd-text: #c9d1d9;
+
+  --mht-code-bg: #161b22;
+  --mht-code-border: #30363d;
+  --mht-inline-code-bg: #21262d;
+
+  --mht-backdrop: rgba(0, 0, 0, 0.65);
+  --mht-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --mht-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --mht-shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
+
+  --mht-scrollbar-thumb: rgba(139, 148, 158, 0.35);
+  --mht-scrollbar-thumb-hover: rgba(139, 148, 158, 0.55);
+
+  --mht-note-bg: rgba(56, 139, 253, 0.12);
+  --mht-note-border: #58a6ff;
+  --mht-tip-bg: rgba(16, 185, 129, 0.12);
+  --mht-tip-border: #34d399;
+  --mht-warn-bg: rgba(245, 158, 11, 0.12);
+  --mht-warn-border: #fbbf24;
+  --mht-danger-bg: rgba(248, 113, 113, 0.12);
+  --mht-danger-border: #f87171;
+}

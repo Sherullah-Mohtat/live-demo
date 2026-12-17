@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-mode="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mht-search-index" content="../searchindex.js">
+  <meta name="mht-search-page" content="../search.html">
+  <meta name="mht-root" content="../index.html">
+  <meta name="mht-default-mode" content="auto">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Configuration &amp; conf.py Reference — mohtat-sphinx-theme</title>
+  <link rel="icon" type="image/png" href="../_static/sherullah.png">
+  <link rel="shortcut icon" type="image/png" href="../_static/sherullah.png">
+  <link rel="apple-touch-icon" href="../_static/sherullah.png">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('mohtat-theme-mode');
+        var mode = stored || "auto";
+        if (mode !== 'light' && mode !== 'dark' && mode !== 'auto') mode = 'auto';
+        var resolved = mode;
+        if (mode === 'auto') {
+          resolved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-mode', mode);
+        if (localStorage.getItem('mohtat-sidebar-collapsed') === 'true') {
+          document.documentElement.classList.add('mht-sidebar-is-collapsed');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../_static/css/tokens.css">
+  <link rel="stylesheet" href="../_static/css/layout.css">
+  <link rel="stylesheet" href="../_static/css/components.css">
+  <link rel="stylesheet" href="../_static/css/content.css">
+  <link rel="stylesheet" href="../_static/css/pygments.css">
+        <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+        <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=12dd5329" />
+  <style>
+    :root {
+      --mht-content-max-width: 860px;
+    }
+  </style>
+</head>
+<body class="mht-body">
+  <a class="mht-skip-link" href="#mht-main-content">Skip to main content</a>
+    <header class="mht-topbar" role="banner">
+  <div class="mht-topbar-inner">
+    <a class="mht-topbar-brand mht-topbar-home"
+       href="../index.html"
+       aria-label="Home"
+       title="Home">
+      <svg class="mht-topbar-home-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"></path>
+        <polyline points="9 21 9 12 15 12 15 21"></polyline>
+      </svg>
+    </a>
+      <nav class="mht-tabbar" aria-label="Primary tab bar">
+  <ul class="mht-tabbar-list"><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../index.html"
+           
+           >
+          <span class="mht-tabbar-label">Overview</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../getting-started/index.html"
+           
+           >
+          <span class="mht-tabbar-label">Getting Started</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link is-active"
+           href="index.html"
+           aria-current="page"
+           >
+          <span class="mht-tabbar-label">Configuration</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../layout-and-design/index.html"
+           
+           >
+          <span class="mht-tabbar-label">Layout</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../reference/index.html"
+           
+           >
+          <span class="mht-tabbar-label">Reference</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="https://buy.polar.sh/polar_cl_ZVPKcQiw1Vi5JfCYVJNGUa4co3gyNdMrZmc3Q20SZ6T"
+           
+           target="_blank" rel="noopener noreferrer">
+          <span class="mht-tabbar-label">Buy Theme</span>
+        </a>
+      </li>
+  </ul>
+</nav>
+  </div>
+</header>
+
+  <div class="mht-shell" id="mht-shell">
+    <aside class="mht-left-sidebar" id="mht-left-sidebar" aria-label="Documentation navigation">
+  <div class="mht-left-sidebar-inner">
+    <div class="mht-drawer-header">
+      <span class="mht-drawer-title">mohtat-sphinx-theme</span>
+      <button type="button" class="mht-icon-btn mht-drawer-close" data-mht-close-drawers aria-label="Close navigation">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="mht-sidebar-search">
+      <button type="button" class="mht-search-pill" data-mht-open-search aria-label="Search documentation (Command+K)">
+        <span class="mht-search-pill-left">
+          <svg class="mht-search-pill-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="mht-search-pill-text">Search</span>
+        </span>
+        <span class="mht-kbd-combo" aria-hidden="true">
+          <kbd class="mht-kbd" data-mht-mod-key>⌘</kbd>
+          <span class="mht-kbd-plus">+</span>
+          <kbd class="mht-kbd">K</kbd>
+        </span>
+      </button>
+    </div>
+
+    <nav class="mht-nav-tree" id="mht-nav-tree" aria-label="Main navigation">
+          <p class="caption" role="heading" aria-level="2"><span class="caption-text">MOHTAT SPHINX THEME</span></p>
+        <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started/quickstart.html">Quickstart</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Configuration</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Configuration &amp; <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tab-bar-and-icons.html">Tab Bar and Icons (sherullah.png)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="navigation-and-search.html">Navigation and Search</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../layout-and-design/index.html">Layout &amp; Design</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../layout-and-design/responsive-breakpoints.html">Responsive Breakpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../layout-and-design/light-dark-modes.html">Light, Dark, and System Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../layout-and-design/content-components.html">Content Components</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/template-blocks.html">Template Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/css-tokens.html">CSS Custom Properties</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+  </div>
+</aside>
+
+    <div class="mht-main-column">
+      <div class="mht-toolbar">
+  <div class="mht-toolbar-left">
+    <button type="button"
+            class="mht-icon-btn mht-sidebar-toggle"
+            id="mht-sidebar-toggle"
+            aria-label="Toggle navigation sidebar"
+            aria-controls="mht-left-sidebar"
+            aria-expanded="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mht-toolbar-right">
+    <button type="button"
+            class="mht-icon-btn mht-fullscreen-toggle"
+            id="mht-fullscreen-toggle"
+            aria-label="Toggle fullscreen mode"
+            title="Toggle fullscreen mode">
+      <svg class="mht-icon-expand" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <polyline points="3 9 3 3 9 3"></polyline>
+        <polyline points="21 15 21 21 15 21"></polyline>
+      </svg>
+      <svg class="mht-icon-compress" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20"></polyline>
+        <polyline points="20 10 14 10 14 4"></polyline>
+        <polyline points="14 20 14 14 20 14"></polyline>
+        <polyline points="10 4 10 10 4 10"></polyline>
+      </svg>
+    </button>
+    <button type="button"
+            class="mht-icon-btn mht-theme-toggle"
+            id="mht-theme-toggle"
+            data-theme-mode="auto"
+            aria-label="Cycle color mode: auto, light, dark"
+            title="Color mode: System (auto)">
+      <svg class="mht-icon-theme mht-icon-theme-auto" data-theme-icon="auto" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+      </svg>
+      <svg class="mht-icon-theme mht-icon-theme-light" data-theme-icon="light" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <line x1="12" y1="2" x2="12" y2="4"></line>
+        <line x1="12" y1="20" x2="12" y2="22"></line>
+        <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+        <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+        <line x1="2" y1="12" x2="4" y2="12"></line>
+        <line x1="20" y1="12" x2="22" y2="12"></line>
+        <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+        <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+      </svg>
+      <svg class="mht-icon-theme mht-icon-theme-dark" data-theme-icon="dark" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+    <button type="button"
+            class="mht-icon-btn mht-mobile-search-btn"
+            data-mht-open-search
+            aria-label="Search documentation"
+            title="Search">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+    <button type="button"
+            class="mht-icon-btn mht-toc-toggle"
+            id="mht-toc-toggle"
+            aria-label="Toggle table of contents"
+            aria-controls="mht-right-sidebar"
+            aria-expanded="false"
+            title="Contents">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="8" y1="6" x2="20" y2="6"></line>
+        <line x1="8" y1="12" x2="20" y2="12"></line>
+        <line x1="8" y1="18" x2="20" y2="18"></line>
+        <circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"></circle>
+        <circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"></circle>
+        <circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </button>
+  </div>
+</div>
+
+      <main id="mht-main-content" class="mht-main" tabindex="-1">
+        <div class="mht-article-container">
+          <article class="mht-article" role="main">
+            
+  <section id="configuration-conf-py-reference">
+<h1>Configuration &amp; <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> Reference<a class="headerlink" href="#configuration-conf-py-reference" title="Link to this heading">¶</a></h1>
+<p>All theme options are declared in <code class="docutils literal notranslate"><span class="pre">theme.conf</span></code> and configured inside <code class="docutils literal notranslate"><span class="pre">html_theme_options</span></code> alongside standard Sphinx settings in your project’s <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>.</p>
+<section id="core-sphinx-settings-in-conf-py">
+<h2>Core Sphinx Settings in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code><a class="headerlink" href="#core-sphinx-settings-in-conf-py" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>Effect in <code class="docutils literal notranslate"><span class="pre">mohtat-sphinx-theme</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">project</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;My</span> <span class="pre">Docs&quot;</span></code></p></td>
+<td><p>Page <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> suffix, mobile drawer title, and fallback left-sidebar caption.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">author</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Your</span> <span class="pre">Name&quot;</span></code></p></td>
+<td><p>Default footer attribution (<code class="docutils literal notranslate"><span class="pre">By</span> <span class="pre">&lt;author&gt;</span></code>) unless overridden by <code class="docutils literal notranslate"><span class="pre">footer_author</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">copyright</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;2026</span> <span class="pre">Your</span> <span class="pre">Name&quot;</span></code></p></td>
+<td><p>Footer copyright notice (controlled by <code class="docutils literal notranslate"><span class="pre">html_show_copyright</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">language</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;en&quot;</span></code></p></td>
+<td><p>Sets <code class="docutils literal notranslate"><span class="pre">&lt;html</span> <span class="pre">lang=&quot;...&quot;&gt;</span></code> (defaults to <code class="docutils literal notranslate"><span class="pre">&quot;en&quot;</span></code> when unset).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">master_doc</span></code> / <code class="docutils literal notranslate"><span class="pre">root_doc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;index&quot;</span></code></p></td>
+<td><p>Target page for the top-left Home icon link (<code class="docutils literal notranslate"><span class="pre">pathto(master_doc)</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extensions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;mohtat_sphinx_theme&quot;,</span> <span class="pre">&quot;sphinx.ext.githubpages&quot;]</span></code></p></td>
+<td><p>Registers <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-bar::</span></code> / <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-item::</span></code> directives; <code class="docutils literal notranslate"><span class="pre">sphinx.ext.githubpages</span></code> emits <code class="docutils literal notranslate"><span class="pre">.nojekyll</span></code> for GitHub Pages.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">html_theme</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;mohtat-sphinx-theme&quot;</span></code></p></td>
+<td><p>Activates the theme (also aliased as <code class="docutils literal notranslate"><span class="pre">&quot;mohtat_sphinx_theme&quot;</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">html_title</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;My</span> <span class="pre">Docs&quot;</span></code></p></td>
+<td><p>Overrides <code class="docutils literal notranslate"><span class="pre">docstitle</span></code> in <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;page&gt;</span> <span class="pre">—</span> <span class="pre">&lt;html_title&gt;</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">html_favicon</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;_static/favicon.ico&quot;</span></code></p></td>
+<td><p>Overrides the default <code class="docutils literal notranslate"><span class="pre">tab_bar_icon</span></code> (<code class="docutils literal notranslate"><span class="pre">sherullah.png</span></code>) browser tab icon and Apple touch icon.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">html_static_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;_static&quot;]</span></code></p></td>
+<td><p>Directory for custom stylesheets, scripts, favicons, and tab icons.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">html_css_files</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;custom.css&quot;]</span></code></p></td>
+<td><p>Loads extra CSS files after the theme stylesheets to override CSS tokens.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">html_js_files</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[&quot;custom.js&quot;]</span></code></p></td>
+<td><p>Loads extra JavaScript files before <code class="docutils literal notranslate"><span class="pre">theme.js</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">html_last_updated_fmt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;%b</span> <span class="pre">%d,</span> <span class="pre">%Y&quot;</span></code></p></td>
+<td><p>Appends <code class="docutils literal notranslate"><span class="pre">Last</span> <span class="pre">updated</span> <span class="pre">on</span> <span class="pre">&lt;date&gt;.</span></code> to the footer when set.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">html_show_copyright</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Toggles the <code class="docutils literal notranslate"><span class="pre">©</span> <span class="pre">Copyright</span> <span class="pre">...</span></code> line in the footer.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="complete-html-theme-options-reference">
+<h2>Complete <code class="docutils literal notranslate"><span class="pre">html_theme_options</span></code> Reference<a class="headerlink" href="#complete-html-theme-options-reference" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 13.0%" />
+<col style="width: 15.0%" />
+<col style="width: 18.0%" />
+<col style="width: 32.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Allowed Values</p></th>
+<th class="head"><p>Visual &amp; Behavioral Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sidebar_caption</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Any text string</p></td>
+<td><p>Uppercase heading shown above the left navigation tree when the <code class="docutils literal notranslate"><span class="pre">toctree</span></code> has no <code class="docutils literal notranslate"><span class="pre">:caption:</span></code> (falls back to <code class="docutils literal notranslate"><span class="pre">project</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">show_topbar</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> / <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Toggles the dark sticky top header bar (Home icon link + top tabs) above the three-column layout.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">show_tab_bar</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> / <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Shows or hides the text-only navigation menu tabs on the right side of the top bar.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tab_bar_icon</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;sherullah.png&quot;</span></code></p></td>
+<td><p>Filename in <code class="docutils literal notranslate"><span class="pre">_static/</span></code> or URL</p></td>
+<td><p>Asset used for the default browser tab favicon (when <code class="docutils literal notranslate"><span class="pre">html_favicon</span></code> is unset) and default icon for <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-bar::</span></code> items.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">show_tab_bar_icons</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> / <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Shows or hides icons inside in-page <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">tab-bar::</span></code> buttons. Set <code class="docutils literal notranslate"><span class="pre">False</span></code> for text-only content tabs while keeping the favicon active.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tab_bar_items</span></code></p></td>
+<td><p>list / JSON</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>List of <code class="docutils literal notranslate"><span class="pre">{&quot;title&quot;,</span> <span class="pre">&quot;url&quot;}</span></code> dicts or JSON string</p></td>
+<td><p>Defines text-only top bar links (internal docnames, <code class="docutils literal notranslate"><span class="pre">http(s)://</span></code> URLs opening in a new tab, or <code class="docutils literal notranslate"><span class="pre">#anchors</span></code>). Defaults to <code class="docutils literal notranslate"><span class="pre">Home</span></code> and <code class="docutils literal notranslate"><span class="pre">Search</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">show_prev_next</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> / <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Displays the Previous and Next navigation cards below each article.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">show_toc</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> / <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Displays the right-hand local Table of Contents sidebar on pages with section headings.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">toc_title</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Contents&quot;</span></code></p></td>
+<td><p>Any text string</p></td>
+<td><p>Heading label above the right-hand TOC sidebar and tooltip on the mobile TOC drawer button.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">show_search</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> / <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Enables the left-sidebar search pill, mobile search button, and <code class="docutils literal notranslate"><span class="pre">Cmd/Ctrl</span> <span class="pre">+</span> <span class="pre">K</span></code> instant search modal.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">search_placeholder</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Search&quot;</span></code></p></td>
+<td><p>Any text string</p></td>
+<td><p>Placeholder text inside the sidebar search trigger pill, search modal input, and <code class="docutils literal notranslate"><span class="pre">search.html</span></code> input.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">default_theme_mode</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dark&quot;</span></code></p></td>
+<td><p>Initial color mode before user toggle; persisted in <code class="docutils literal notranslate"><span class="pre">localStorage</span></code> after interaction.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">show_fullscreen_button</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> / <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Displays the expand/fullscreen wide-reading toggle button in the sticky toolbar.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">show_theme_toggle</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> / <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Displays the three-state (Auto / Light / Dark) color mode toggle button in the sticky toolbar.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">accent_color</span></code></p></td>
+<td><p>CSS color</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Any valid CSS color</p></td>
+<td><p>Inline <code class="docutils literal notranslate"><span class="pre">:root</span></code> override for <code class="docutils literal notranslate"><span class="pre">--mht-accent</span></code> (links and active navigation highlights).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">content_max_width</span></code></p></td>
+<td><p>CSS length</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;860px&quot;</span></code></p></td>
+<td><p>Any CSS length (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;920px&quot;</span></code>)</p></td>
+<td><p>Inline <code class="docutils literal notranslate"><span class="pre">:root</span></code> override for <code class="docutils literal notranslate"><span class="pre">--mht-content-max-width</span></code> (central reading column width on desktop).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">footer_author</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Any text string</p></td>
+<td><p>Author label shown in the footer (overrides Sphinx’s <code class="docutils literal notranslate"><span class="pre">author</span></code> setting).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="copy-pasteable-conf-py-examples">
+<h2>Copy-Pasteable <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> Examples<a class="headerlink" href="#copy-pasteable-conf-py-examples" title="Link to this heading">¶</a></h2>
+<section id="minimal-setup">
+<h3>1. Minimal Setup<a class="headerlink" href="#minimal-setup" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">project</span> <span class="o">=</span> <span class="s2">&quot;My Project&quot;</span>
+<span class="n">author</span> <span class="o">=</span> <span class="s2">&quot;Your Name&quot;</span>
+<span class="n">copyright</span> <span class="o">=</span> <span class="s2">&quot;2026 Your Name&quot;</span>
+
+<span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;mohtat_sphinx_theme&quot;</span><span class="p">]</span>
+<span class="n">html_theme</span> <span class="o">=</span> <span class="s2">&quot;mohtat_sphinx_theme&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="full-custom-configuration">
+<h3>2. Full Custom Configuration<a class="headerlink" href="#full-custom-configuration" title="Link to this heading">¶</a></h3>
+<p>Includes the Home icon top navbar, custom text-only <code class="docutils literal notranslate"><span class="pre">tab_bar_items</span></code>, toggling <code class="docutils literal notranslate"><span class="pre">show_tab_bar_icons</span></code>, light/dark/auto mode, custom favicon, and custom CSS token overrides:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">project</span> <span class="o">=</span> <span class="s2">&quot;My Project&quot;</span>
+<span class="n">author</span> <span class="o">=</span> <span class="s2">&quot;Sherullah Mohtat&quot;</span>
+<span class="n">copyright</span> <span class="o">=</span> <span class="s2">&quot;2026 Sherullah Mohtat&quot;</span>
+<span class="n">language</span> <span class="o">=</span> <span class="s2">&quot;en&quot;</span>
+
+<span class="n">extensions</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">&quot;mohtat_sphinx_theme&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;sphinx.ext.githubpages&quot;</span><span class="p">,</span>  <span class="c1"># Emits .nojekyll for GitHub Pages</span>
+<span class="p">]</span>
+
+<span class="n">html_theme</span> <span class="o">=</span> <span class="s2">&quot;mohtat_sphinx_theme&quot;</span>
+<span class="n">html_title</span> <span class="o">=</span> <span class="s2">&quot;My Project Docs&quot;</span>
+
+<span class="c1"># Optional: override the bundled sherullah.png browser favicon</span>
+<span class="c1"># html_favicon = &quot;_static/my-favicon.png&quot;</span>
+
+<span class="n">html_static_path</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;_static&quot;</span><span class="p">]</span>
+<span class="n">html_css_files</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;custom.css&quot;</span><span class="p">]</span>
+<span class="n">html_last_updated_fmt</span> <span class="o">=</span> <span class="s2">&quot;%b </span><span class="si">%d</span><span class="s2">, %Y&quot;</span>
+
+<span class="n">html_theme_options</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;sidebar_caption&quot;</span><span class="p">:</span> <span class="s2">&quot;DOCUMENTATION&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;show_topbar&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;show_tab_bar&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;tab_bar_icon&quot;</span><span class="p">:</span> <span class="s2">&quot;sherullah.png&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;show_tab_bar_icons&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>  <span class="c1"># Set False for text-only .. tab-bar:: tabs</span>
+    <span class="s2">&quot;tab_bar_items&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Overview&quot;</span><span class="p">,</span> <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;index&quot;</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;Guide&quot;</span><span class="p">,</span> <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;guide/index&quot;</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;API&quot;</span><span class="p">,</span> <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;api/index&quot;</span><span class="p">},</span>
+    <span class="p">],</span>
+    <span class="s2">&quot;default_theme_mode&quot;</span><span class="p">:</span> <span class="s2">&quot;auto&quot;</span><span class="p">,</span>  <span class="c1"># &quot;auto&quot;, &quot;light&quot;, or &quot;dark&quot;</span>
+    <span class="s2">&quot;show_fullscreen_button&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;show_theme_toggle&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;show_prev_next&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;show_toc&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;toc_title&quot;</span><span class="p">:</span> <span class="s2">&quot;On this page&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;show_search&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;search_placeholder&quot;</span><span class="p">:</span> <span class="s2">&quot;Search docs&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;accent_color&quot;</span><span class="p">:</span> <span class="s2">&quot;#0f766e&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;content_max_width&quot;</span><span class="p">:</span> <span class="s2">&quot;900px&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;footer_author&quot;</span><span class="p">:</span> <span class="s2">&quot;Sherullah Mohtat&quot;</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="customizing-colors-fonts-and-widths-via-static-custom-css">
+<h2>Customizing Colors, Fonts, and Widths via <code class="docutils literal notranslate"><span class="pre">_static/custom.css</span></code><a class="headerlink" href="#customizing-colors-fonts-and-widths-via-static-custom-css" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>Create <code class="docutils literal notranslate"><span class="pre">docs/source/_static/custom.css</span></code> and override any variables from <code class="docutils literal notranslate"><span class="pre">static/css/tokens.css</span></code>:</p>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c">/* Typography */</span>
+<span class="w">  </span><span class="nv">--mht-font-sans</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Inter&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">apple-system</span><span class="p">,</span><span class="w"> </span><span class="n">BlinkMacSystemFont</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Segoe UI&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--mht-font-mono</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;JetBrains Mono&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ui-monospace</span><span class="p">,</span><span class="w"> </span><span class="n">SFMono-Regular</span><span class="p">,</span><span class="w"> </span><span class="kc">monospace</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c">/* Layout dimensions */</span>
+<span class="w">  </span><span class="nv">--mht-topbar-height</span><span class="p">:</span><span class="w"> </span><span class="mi">44</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--mht-sidebar-width</span><span class="p">:</span><span class="w"> </span><span class="mi">280</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--mht-toc-width</span><span class="p">:</span><span class="w"> </span><span class="mi">250</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--mht-content-max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">920</span><span class="kt">px</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c">/* Light mode colors */</span>
+<span class="w">  </span><span class="nv">--mht-accent</span><span class="p">:</span><span class="w"> </span><span class="mh">#0f766e</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--mht-accent-hover</span><span class="p">:</span><span class="w"> </span><span class="mh">#115e59</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--mht-accent-bar</span><span class="p">:</span><span class="w"> </span><span class="mh">#0d9488</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--mht-topbar-bg</span><span class="p">:</span><span class="w"> </span><span class="mh">#18181b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nt">html</span><span class="o">[</span><span class="nt">data-theme</span><span class="o">=</span><span class="s2">&quot;dark&quot;</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c">/* Dark mode overrides */</span>
+<span class="w">  </span><span class="nv">--mht-accent</span><span class="p">:</span><span class="w"> </span><span class="mh">#2dd4bf</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--mht-accent-hover</span><span class="p">:</span><span class="w"> </span><span class="mh">#5eead4</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--mht-accent-bar</span><span class="p">:</span><span class="w"> </span><span class="mh">#2dd4bf</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--mht-topbar-bg</span><span class="p">:</span><span class="w"> </span><span class="mh">#09090b</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>Register <code class="docutils literal notranslate"><span class="pre">_static</span></code> and <code class="docutils literal notranslate"><span class="pre">custom.css</span></code> in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">html_static_path</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;_static&quot;</span><span class="p">]</span>
+<span class="n">html_css_files</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;custom.css&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+</li>
+<li><p>Rebuild your documentation (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">docs</span> <span class="pre">html</span></code>) to apply the overrides across all pages.</p></li>
+</ol>
+</section>
+</section>
+
+
+          </article>
+            <nav class="mht-prev-next" aria-label="Page navigation">
+  <a class="mht-pn-card mht-pn-prev" href="index.html" rel="prev">
+    <span class="mht-pn-chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </span>
+    <span class="mht-pn-meta">
+      <span class="mht-pn-label">Previous</span>
+      <span class="mht-pn-title">Configuration</span>
+    </span>
+  </a>
+  <a class="mht-pn-card mht-pn-next" href="tab-bar-and-icons.html" rel="next">
+    <span class="mht-pn-meta">
+      <span class="mht-pn-label">Next</span>
+      <span class="mht-pn-title">Tab Bar and Icons (sherullah.png)</span>
+    </span>
+    <span class="mht-pn-chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </span>
+  </a>
+</nav>
+        </div>
+
+        <footer class="mht-footer" role="contentinfo">
+  <div class="mht-footer-inner">
+      <span class="mht-footer-author">By Mohtat Sphinx Theme</span>
+      <span class="mht-footer-copyright">© Copyright 2026 Sherullah Mohtat.</span>
+  </div>
+</footer>
+      </main>
+    </div>
+      <aside class="mht-right-sidebar" id="mht-right-sidebar" aria-label="On this page">
+  <div class="mht-right-sidebar-inner">
+    <div class="mht-toc-header">
+      <div class="mht-toc-title-row">
+        <svg class="mht-toc-title-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <circle cx="3.5" cy="6" r="1" fill="currentColor" stroke="none"></circle>
+          <circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"></circle>
+          <circle cx="3.5" cy="18" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span class="mht-toc-title-text">Contents</span>
+      </div>
+      <button type="button" class="mht-icon-btn mht-drawer-close" data-mht-close-drawers aria-label="Close contents">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mht-toc-nav" id="mht-toc-nav" aria-label="Table of contents">
+      <ul>
+<li><a class="reference internal" href="#">Configuration &amp; <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> Reference</a><ul>
+<li><a class="reference internal" href="#core-sphinx-settings-in-conf-py">Core Sphinx Settings in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code></a></li>
+<li><a class="reference internal" href="#complete-html-theme-options-reference">Complete <code class="docutils literal notranslate"><span class="pre">html_theme_options</span></code> Reference</a></li>
+<li><a class="reference internal" href="#copy-pasteable-conf-py-examples">Copy-Pasteable <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> Examples</a><ul>
+<li><a class="reference internal" href="#minimal-setup">1. Minimal Setup</a></li>
+<li><a class="reference internal" href="#full-custom-configuration">2. Full Custom Configuration</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#customizing-colors-fonts-and-widths-via-static-custom-css">Customizing Colors, Fonts, and Widths via <code class="docutils literal notranslate"><span class="pre">_static/custom.css</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+  </div>
+</aside>
+  </div>
+
+  <div class="mht-backdrop" id="mht-backdrop" aria-hidden="true"></div>
+    <div class="mht-search-modal" id="mht-search-modal" role="dialog" aria-modal="true" aria-labelledby="mht-search-modal-label" hidden>
+  <div class="mht-search-modal-backdrop" data-mht-close-search></div>
+  <div class="mht-search-modal-dialog">
+    <span id="mht-search-modal-label" class="mht-sr-only">Search documentation</span>
+    <form class="mht-search-modal-form" id="mht-search-modal-form" action="../search.html" method="get" role="search">
+      <div class="mht-search-modal-input-row">
+        <svg class="mht-search-modal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search"
+               name="q"
+               id="mht-search-modal-input"
+               class="mht-search-modal-input"
+               placeholder="Search..."
+               autocomplete="off"
+               aria-label="Search documentation">
+        <span class="mht-kbd-combo mht-search-modal-kbd" aria-hidden="true">
+          <kbd class="mht-kbd" data-mht-mod-key>⌘</kbd>
+          <span class="mht-kbd-plus">+</span>
+          <kbd class="mht-kbd">K</kbd>
+        </span>
+      </div>
+    </form>
+
+    <div class="mht-search-modal-results" id="mht-search-modal-results" hidden></div>
+  </div>
+</div>
+  <script src="../_static/js/theme.js" defer></script>
+</body>
+</html>

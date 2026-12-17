@@ -1,0 +1,45 @@
+/* ==========================================================================
+   mohtat-sphinx-theme — Pygments Syntax Highlighting (Light & Dark)
+   ========================================================================== */
+
+html[data-theme="light"] .highlight .c,
+html[data-theme="light"] .highlight .c1,
+html[data-theme="light"] .highlight .cm { color: #6a737d; font-style: italic; }
+html[data-theme="light"] .highlight .k,
+html[data-theme="light"] .highlight .kn,
+html[data-theme="light"] .highlight .kd,
+html[data-theme="light"] .highlight .kc { color: #7c3aed; font-weight: 500; }
+html[data-theme="light"] .highlight .s,
+html[data-theme="light"] .highlight .s1,
+html[data-theme="light"] .highlight .s2,
+html[data-theme="light"] .highlight .sd { color: #15803d; }
+html[data-theme="light"] .highlight .nt { color: #0284c7; }
+html[data-theme="light"] .highlight .na,
+html[data-theme="light"] .highlight .nb,
+html[data-theme="light"] .highlight .nf { color: #1d4ed8; }
+html[data-theme="light"] .highlight .mi,
+html[data-theme="light"] .highlight .mf,
+html[data-theme="light"] .highlight .mh { color: #b45309; }
+html[data-theme="light"] .highlight .o,
+html[data-theme="light"] .highlight .p { color: #374151; }
+
+html[data-theme="dark"] .highlight .c,
+html[data-theme="dark"] .highlight .c1,
+html[data-theme="dark"] .highlight .cm { color: #8b949e; font-style: italic; }
+html[data-theme="dark"] .highlight .k,
+html[data-theme="dark"] .highlight .kn,
+html[data-theme="dark"] .highlight .kd,
+html[data-theme="dark"] .highlight .kc { color: #c084fc; font-weight: 500; }
+html[data-theme="dark"] .highlight .s,
+html[data-theme="dark"] .highlight .s1,
+html[data-theme="dark"] .highlight .s2,
+html[data-theme="dark"] .highlight .sd { color: #7ee787; }
+html[data-theme="dark"] .highlight .nt { color: #79c0ff; }
+html[data-theme="dark"] .highlight .na,
+html[data-theme="dark"] .highlight .nb,
+html[data-theme="dark"] .highlight .nf { color: #79c0ff; }
+html[data-theme="dark"] .highlight .mi,
+html[data-theme="dark"] .highlight .mf,
+html[data-theme="dark"] .highlight .mh { color: #f2cc60; }
+html[data-theme="dark"] .highlight .o,
+html[data-theme="dark"] .highlight .p { color: #c9d1d9; }

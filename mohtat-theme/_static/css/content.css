@@ -1,0 +1,377 @@
+/* ==========================================================================
+   mohtat-sphinx-theme — Article Typography, Tables, Code Blocks & Admonitions
+   ========================================================================== */
+
+.mht-article {
+  color: var(--mht-text);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.mht-article h1,
+.mht-article h2,
+.mht-article h3,
+.mht-article h4,
+.mht-article h5,
+.mht-article h6 {
+  color: var(--mht-text-strong);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  scroll-margin-top: calc(var(--mht-topbar-height) + var(--mht-toolbar-height) + 16px);
+}
+
+.mht-article h1 {
+  font-size: clamp(1.75rem, 2.8vw, 2.15rem);
+  margin: 0 0 20px;
+}
+
+.mht-article h2 {
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  margin: 34px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--mht-border);
+}
+
+.mht-article h3 {
+  font-size: 1.25rem;
+  margin: 26px 0 10px;
+}
+
+.mht-article h4 {
+  font-size: 1.0625rem;
+  margin: 20px 0 8px;
+  font-weight: 600;
+}
+
+/* Permalink (#) */
+.mht-article a.headerlink {
+  margin-left: 8px;
+  font-size: 0.85em;
+  color: var(--mht-text-subtle);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.14s ease, color 0.14s ease;
+}
+
+.mht-article h1:hover a.headerlink,
+.mht-article h2:hover a.headerlink,
+.mht-article h3:hover a.headerlink,
+.mht-article h4:hover a.headerlink,
+.mht-article a.headerlink:focus {
+  opacity: 1;
+}
+
+.mht-article a.headerlink:hover {
+  color: var(--mht-accent);
+}
+
+.mht-article p {
+  margin: 0 0 16px;
+}
+
+.mht-article a {
+  color: var(--mht-accent);
+  text-decoration: none;
+}
+
+.mht-article a:hover {
+  text-decoration: underline;
+}
+
+.mht-article ul,
+.mht-article ol {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+
+.mht-article li {
+  margin: 5px 0;
+}
+
+.mht-article li > p {
+  margin: 4px 0;
+}
+
+.mht-article blockquote {
+  margin: 18px 0;
+  padding: 10px 16px;
+  border-left: 4px solid var(--mht-border-strong);
+  background-color: var(--mht-bg-subtle);
+  border-radius: 0 var(--mht-radius-md) var(--mht-radius-md) 0;
+  color: var(--mht-text-muted);
+}
+
+.mht-article blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Inline Code */
+.mht-article code.literal,
+.mht-article tt {
+  font-family: var(--mht-font-mono);
+  font-size: 0.875em;
+  padding: 2px 6px;
+  background-color: var(--mht-inline-code-bg);
+  border: 1px solid var(--mht-border);
+  border-radius: var(--mht-radius-sm);
+  color: var(--mht-text-strong);
+}
+
+/* Code Blocks (matches screenshots 8 & 9) */
+.mht-article div.highlight,
+.mht-article pre.literal-block {
+  position: relative;
+  margin: 18px 0;
+  background-color: var(--mht-code-bg);
+  border: 1px solid var(--mht-code-border);
+  border-radius: var(--mht-radius-md);
+  overflow: hidden;
+}
+
+.mht-article div.highlight pre,
+.mht-article pre.literal-block {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--mht-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--mht-text);
+}
+
+.mht-copy-code-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 9px;
+  border: 1px solid var(--mht-border-strong);
+  border-radius: var(--mht-radius-sm);
+  background-color: var(--mht-bg-surface);
+  color: var(--mht-text-muted);
+  font-family: var(--mht-font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.mht-article div.highlight:hover .mht-copy-code-btn,
+.mht-copy-code-btn:focus-visible,
+.mht-copy-code-btn.is-copied {
+  opacity: 1;
+}
+
+.mht-copy-code-btn:hover {
+  color: var(--mht-text-strong);
+  border-color: var(--mht-accent);
+}
+
+.mht-copy-code-btn.is-copied {
+  color: #059669;
+  border-color: #059669;
+}
+
+/* Tables (matches screenshot 7: crisp blue bottom rule under thead, subtle striping) */
+.mht-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.mht-article table.docutils {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin: 20px 0;
+}
+
+.mht-table-scroll > table.docutils {
+  margin: 0;
+}
+
+.mht-article table.docutils thead {
+  background-color: var(--mht-bg-table-head);
+  border-bottom: 2px solid var(--mht-accent-bar);
+}
+
+.mht-article table.docutils th {
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--mht-text-strong);
+}
+
+.mht-article table.docutils td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--mht-border);
+  vertical-align: top;
+}
+
+.mht-article table.docutils tbody tr:nth-child(even) {
+  background-color: var(--mht-bg-table-stripe);
+}
+
+.mht-article table.docutils td > p:first-child,
+.mht-article table.docutils th > p:first-child {
+  margin-top: 0;
+}
+
+.mht-article table.docutils td > p:last-child,
+.mht-article table.docutils th > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Admonitions */
+.mht-article div.admonition {
+  margin: 20px 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--mht-note-border);
+  background-color: var(--mht-note-bg);
+  border-radius: 0 var(--mht-radius-md) var(--mht-radius-md) 0;
+}
+
+.mht-article div.admonition p.admonition-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--mht-text-strong);
+}
+
+.mht-article div.admonition > :last-child {
+  margin-bottom: 0;
+}
+
+.mht-article div.admonition.tip,
+.mht-article div.admonition.hint {
+  border-left-color: var(--mht-tip-border);
+  background-color: var(--mht-tip-bg);
+}
+
+.mht-article div.admonition.warning,
+.mht-article div.admonition.attention,
+.mht-article div.admonition.caution {
+  border-left-color: var(--mht-warn-border);
+  background-color: var(--mht-warn-bg);
+}
+
+.mht-article div.admonition.danger,
+.mht-article div.admonition.error {
+  border-left-color: var(--mht-danger-border);
+  background-color: var(--mht-danger-bg);
+}
+
+/* Images & Figures */
+.mht-article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--mht-radius-md);
+}
+
+.mht-article figure {
+  margin: 20px 0;
+}
+
+.mht-article figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--mht-text-muted);
+}
+
+/* Toctree inside article body */
+.mht-article .toctree-wrapper ul {
+  list-style: disc;
+}
+
+/* Standalone Search Page */
+.mht-search-page-form {
+  margin: 20px 0 28px;
+}
+
+.mht-search-page-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid var(--mht-border-strong);
+  border-radius: var(--mht-radius-lg);
+  background-color: var(--mht-bg-surface);
+}
+
+.mht-search-page-input-wrap:focus-within {
+  border-color: var(--mht-focus-ring);
+  box-shadow: 0 0 0 2px var(--mht-focus-ring-shadow);
+}
+
+.mht-search-page-input-wrap input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  color: var(--mht-text-strong);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.mht-search-page-input-wrap input:focus,
+.mht-search-page-input-wrap input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.mht-btn {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--mht-radius-md);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mht-btn:focus-visible {
+  outline: 2px solid var(--mht-focus-ring);
+  outline-offset: 2px;
+}
+
+.mht-btn-primary {
+  background-color: var(--mht-accent-bar);
+  color: #ffffff;
+}
+
+.mht-btn-primary:hover {
+  background-color: var(--mht-accent-hover);
+}
+
+ul.search {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.search > li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--mht-border);
+}
+
+ul.search > li > a {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+ul.search .context {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--mht-text-muted);
+}
+
+span.highlighted {
+  background-color: rgba(245, 158, 11, 0.25);
+  border-radius: 2px;
+  padding: 0 2px;
+}

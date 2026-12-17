@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>UI &amp; Component Showcase &#8212; Hamza Sphinx Theme Documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="_static/css/hamza.css?v=9a172218" />
+    <script src="_static/documentation_options.js?v=92734c54"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="icon" href="favicon.jpg"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Theme Configuration" href="configuration.html" /><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/jpeg" href="_static/favicon.jpg">
+  <link rel="apple-touch-icon" href="_static/favicon.jpg">
+  <link rel="stylesheet" href="_static/css/hamza.css" type="text/css" />
+  <script>
+    (function() {
+      var savedDir = localStorage.getItem('hamza-dir');
+      var defaultDir = 'ltr';
+      var dir = savedDir || defaultDir;
+      document.documentElement.setAttribute('dir', dir);
+      if (document.documentElement.dir !== dir) {
+        document.documentElement.dir = dir;
+      }
+    })();
+  </script>
+  <script defer src="_static/js/hamza.js"></script>
+   
+  </head><body>
+  <header class="hamza-top-header" id="hamzaTopHeader">
+  <div class="hamza-header-container">
+    
+    <div class="hamza-brand">
+      <a href="index.html" class="hamza-brand-link">
+        <span class="hamza-brand-title">
+          Hamza Docs
+        </span>
+      </a>
+    </div>
+
+    
+    <div class="hamza-search-wrapper">
+      <form class="hamza-search-form" action="search.html" method="get" role="search">
+        <input 
+          type="text" 
+          name="q" 
+          class="hamza-search-input" 
+          placeholder="Search documentation..." 
+          aria-label="Search documentation"
+          autocomplete="off"
+        />
+        <button type="submit" class="hamza-search-button" aria-label="Submit search">
+          <svg class="hamza-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    
+    <div class="hamza-header-right">
+      <nav class="hamza-top-nav" id="hamzaTopNav">
+          <div class="hamza-dropdown">
+            <button class="hamza-dropdown-btn" type="button" aria-expanded="false">
+              Documentation
+              <svg class="hamza-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="hamza-dropdown-menu">
+                <a href="index.html" class="hamza-dropdown-item">Getting Started</a>
+                <a href="installation.html" class="hamza-dropdown-item">Installation Guide</a>
+                <a href="configuration.html" class="hamza-dropdown-item">Theme Configuration</a>
+                <a href="#" class="hamza-dropdown-item">Visual Showcase</a>
+            </div>
+          </div>
+          <div class="hamza-dropdown">
+            <button class="hamza-dropdown-btn" type="button" aria-expanded="false">
+              Customization
+              <svg class="hamza-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="hamza-dropdown-menu">
+                <a href="configuration.html#two-tier-header" class="hamza-dropdown-item">Two-Tier Navigation</a>
+                <a href="configuration.html#sidebar" class="hamza-dropdown-item">Collapsible Sidebar</a>
+                <a href="configuration.html#theme-colors" class="hamza-dropdown-item">Theme Color Switcher</a>
+                <a href="configuration.html#mobile-responsive" class="hamza-dropdown-item">Mobile Responsive Drawer</a>
+            </div>
+          </div>
+          <div class="hamza-dropdown">
+            <button class="hamza-dropdown-btn" type="button" aria-expanded="false">
+              Ecosystem
+              <svg class="hamza-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="hamza-dropdown-menu">
+                <a href="https://www.sphinx-doc.org/" class="hamza-dropdown-item">Sphinx Official Docs</a>
+                <a href="installation.html" class="hamza-dropdown-item">Installation Guide</a>
+                <a href="configuration.html" class="hamza-dropdown-item">Configuration Guide</a>
+            </div>
+          </div>
+          <div class="hamza-dropdown">
+            <button class="hamza-dropdown-btn" type="button" aria-expanded="false">
+              Buy Theme
+              <svg class="hamza-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="hamza-dropdown-menu">
+                <a href="https://buy.polar.sh/polar_cl_QTwBAsOqH9l9H5D54Dob64dAKadOASpaUHZDD4LGOhT" class="hamza-dropdown-item">hamza-sphinx-theme</a>
+            </div>
+          </div>
+      </nav>
+
+      
+        <a href="https://app.hamza-theme.org" class="hamza-open-app-btn" target="_blank" rel="noopener">
+          <svg class="hamza-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span>Open in app</span>
+        </a>
+
+      
+        <div class="hamza-theme-controls">
+            <button class="hamza-theme-toggle" id="hamzaDarkModeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle dark mode">
+              <svg class="hamza-icon-moon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+            <button class="hamza-rtl-toggle" id="hamzaRtlToggle" title="Switch to Right-to-Left (RTL) layout" aria-label="Toggle layout direction" data-default-dir="ltr">
+              <span class="hamza-rtl-label" id="hamzaRtlLabel">RTL</span>
+            </button>
+            <div class="hamza-color-dots">
+              <button class="hamza-color-dot dot-green" data-theme-color="green" title="Green Accent" aria-label="Green theme"></button>
+              <button class="hamza-color-dot dot-teal" data-theme-color="teal" title="Teal Accent" aria-label="Teal theme"></button>
+              <button class="hamza-color-dot dot-navy is-active" data-theme-color="navy" title="Navy Accent" aria-label="Navy theme"></button>
+              <button class="hamza-color-dot dot-slate" data-theme-color="slate" title="Slate Accent" aria-label="Slate theme"></button>
+            </div>
+        </div>
+
+      
+      <button class="hamza-mobile-menu-toggle" id="hamzaMobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  
+  <div class="hamza-mobile-tray" id="hamzaMobileTray">
+      <div class="hamza-mobile-group hamza-mobile-app-wrapper">
+        <a href="https://app.hamza-theme.org" class="hamza-open-app-btn hamza-open-app-mobile" target="_blank" rel="noopener">
+          <svg class="hamza-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span>Open in app</span>
+        </a>
+      </div>
+      <div class="hamza-mobile-group">
+        <div class="hamza-mobile-group-title">Documentation</div>
+        <div class="hamza-mobile-group-links">
+            <a href="index.html" class="hamza-mobile-link">Getting Started</a>
+            <a href="installation.html" class="hamza-mobile-link">Installation Guide</a>
+            <a href="configuration.html" class="hamza-mobile-link">Theme Configuration</a>
+            <a href="#" class="hamza-mobile-link">Visual Showcase</a>
+        </div>
+      </div>
+      <div class="hamza-mobile-group">
+        <div class="hamza-mobile-group-title">Customization</div>
+        <div class="hamza-mobile-group-links">
+            <a href="configuration.html#two-tier-header" class="hamza-mobile-link">Two-Tier Navigation</a>
+            <a href="configuration.html#sidebar" class="hamza-mobile-link">Collapsible Sidebar</a>
+            <a href="configuration.html#theme-colors" class="hamza-mobile-link">Theme Color Switcher</a>
+            <a href="configuration.html#mobile-responsive" class="hamza-mobile-link">Mobile Responsive Drawer</a>
+        </div>
+      </div>
+      <div class="hamza-mobile-group">
+        <div class="hamza-mobile-group-title">Ecosystem</div>
+        <div class="hamza-mobile-group-links">
+            <a href="https://www.sphinx-doc.org/" class="hamza-mobile-link">Sphinx Official Docs</a>
+            <a href="installation.html" class="hamza-mobile-link">Installation Guide</a>
+            <a href="configuration.html" class="hamza-mobile-link">Configuration Guide</a>
+        </div>
+      </div>
+      <div class="hamza-mobile-group">
+        <div class="hamza-mobile-group-title">Buy Theme</div>
+        <div class="hamza-mobile-group-links">
+            <a href="https://buy.polar.sh/polar_cl_QTwBAsOqH9l9H5D54Dob64dAKadOASpaUHZDD4LGOhT" class="hamza-mobile-link">hamza-sphinx-theme</a>
+        </div>
+      </div>
+      <div class="hamza-mobile-group hamza-mobile-controls">
+        <div class="hamza-mobile-group-title">Display Preferences</div>
+        <div class="hamza-mobile-controls-row">
+            <button class="hamza-theme-toggle hamza-mobile-btn" id="hamzaDarkModeToggleMobile" title="Toggle Dark/Light Mode" aria-label="Toggle dark mode">
+              <svg class="hamza-icon-moon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span>Dark Mode</span>
+            </button>
+            <button class="hamza-rtl-toggle hamza-mobile-btn" id="hamzaRtlToggleMobile" title="Toggle layout direction" aria-label="Toggle layout direction">
+              <span class="hamza-rtl-label" id="hamzaRtlLabelMobile">RTL</span>
+              <span>Direction</span>
+            </button>
+            <div class="hamza-color-dots hamza-mobile-dots" aria-label="Color presets">
+              <button class="hamza-color-dot dot-green" data-theme-color="green" title="Green Accent" aria-label="Green theme"></button>
+              <button class="hamza-color-dot dot-teal" data-theme-color="teal" title="Teal Accent" aria-label="Teal theme"></button>
+              <button class="hamza-color-dot dot-navy is-active" data-theme-color="navy" title="Navy Accent" aria-label="Navy theme"></button>
+              <button class="hamza-color-dot dot-slate" data-theme-color="slate" title="Slate Accent" aria-label="Slate theme"></button>
+            </div>
+        </div>
+      </div>
+  </div>
+</header>
+
+  
+  <nav class="hamza-subnav" id="hamzaSubnav" aria-label="Category Navigation">
+  <div class="hamza-subnav-container">
+    
+    <button class="hamza-sidebar-toggle" id="hamzaSidebarToggle" aria-label="Toggle Sidebar Navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    
+    <div class="hamza-subnav-scroll">
+      <ul class="hamza-category-list">
+          <li class="hamza-category-item">
+            <a href="index.html" class="hamza-category-link">
+              Overview
+            </a>
+          </li>
+          <li class="hamza-category-item">
+            <a href="installation.html" class="hamza-category-link">
+              Installation
+            </a>
+          </li>
+          <li class="hamza-category-item">
+            <a href="configuration.html" class="hamza-category-link">
+              Configuration
+            </a>
+          </li>
+          <li class="hamza-category-item">
+            <a href="#" class="hamza-category-link is-active">
+              UI Showcase
+            </a>
+          </li>
+          <li class="hamza-category-item">
+            <a href="https://www.sphinx-doc.org/" class="hamza-category-link">
+              Sphinx Docs
+            </a>
+          </li>
+      </ul>
+    </div>
+  </div>
+</nav><div class="hamza-main-wrapper">
+    
+    <div class="hamza-drawer-backdrop" id="hamzaDrawerBackdrop"></div>
+
+    
+    <aside class="hamza-sidebar" id="hamzaSidebar">
+      <div class="hamza-sidebar-inner">
+  
+  <div class="hamza-toctree-container">
+    <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#install-from-local-archive">Install from Local Archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#enable-in-conf-py">Enable in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#build-documentation">Build Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Theme Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#configuration-reference">Configuration Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#conf-py-examples"><code class="docutils literal notranslate"><span class="pre">conf.py</span></code> Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#minimal-footer-hide-contact-social-blocks">1. Minimal Footer (Hide Contact &amp; Social Blocks)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#full-custom-footer">2. Full Custom Footer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#disable-the-entire-footer">3. Disable the Entire Footer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#customize-top-header-sticky-category-bar">4. Customize Top Header &amp; Sticky Category Bar</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#two-tier-header">Two-Tier Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#sticky-category-sub-navbar">Sticky Category Sub-Navbar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#collapsible-sidebar">Collapsible Sidebar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#theme-color-presets">Theme Color Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#dark-mode">Dark Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#mobile-responsive-drawer">Mobile Responsive Drawer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#layout-direction-rtl-toggle">Layout Direction &amp; RTL Toggle</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#enabling-disabling-the-rtl-toggle">Enabling / Disabling the RTL Toggle</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#open-in-app-header-action-custom-favicon">“Open in app” Header Action &amp; Custom Favicon</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#configuring-open-in-app">Configuring “Open in app”</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#customizing-the-favicon">Customizing the Favicon</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#changelog">Changelog</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#id3"><code class="docutils literal notranslate"><span class="pre">0.1.2</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#id4"><code class="docutils literal notranslate"><span class="pre">0.1.0</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">UI &amp; Components</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">UI &amp; Component Showcase</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#code-blocks-copy-buttons">Code Blocks &amp; Copy Buttons</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#python-example">Python Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bash-example">Bash Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#css-example">CSS Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#admonitions">Admonitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tables">Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#inline-accents-term-highlights">Inline Accents &amp; Term Highlights</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+</div>
+    </aside>
+
+    
+    <main class="hamza-content-area" id="main-content">
+      <div class="hamza-content-inner">
+        
+        <div class="hamza-breadcrumbs-wrapper">
+  <nav class="hamza-breadcrumbs" aria-label="Breadcrumb">
+    <a href="index.html" class="hamza-breadcrumb-item hamza-breadcrumb-home">
+      <svg class="hamza-home-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+      </svg>
+      <span>Home</span>
+    </a>
+      <span class="hamza-breadcrumb-separator">›</span>
+      <span class="hamza-breadcrumb-item is-current">UI &amp; Component Showcase</span>
+  </nav>
+</div>
+
+        
+        <article class="hamza-article-card">
+    <div class="hamza-article-meta">
+      <span class="hamza-last-updated">Last Updated : 17 Dec 2026</span>
+    </div>
+
+  <div class="hamza-body-content" role="main">
+    <section id="ui-component-showcase">
+<h1>UI &amp; Component Showcase<a class="headerlink" href="#ui-component-showcase" title="Link to this heading">¶</a></h1>
+<p>This page showcases how standard Sphinx reStructuredText elements render within <strong>Hamza Sphinx Theme</strong>.</p>
+<section id="code-blocks-copy-buttons">
+<span id="code-blocks"></span><h2>Code Blocks &amp; Copy Buttons<a class="headerlink" href="#code-blocks-copy-buttons" title="Link to this heading">¶</a></h2>
+<p>Code blocks feature monospace typography, clean borders, and an automatic copy-to-clipboard button that appears on hover.</p>
+<section id="python-example">
+<h3>Python Example<a class="headerlink" href="#python-example" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hamza_sphinx_theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">setup</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">init_app</span><span class="p">(</span><span class="n">app</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Register the Hamza Sphinx theme extension."""</span>
+    <span class="k">return</span> <span class="n">setup</span><span class="p">(</span><span class="n">app</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="bash-example">
+<h3>Bash Example<a class="headerlink" href="#bash-example" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Install local theme wheel and build docs</span>
+pip<span class="w"> </span>install<span class="w"> </span>./hamza_sphinx_theme-0.1.2-py3-none-any.whl
+sphinx-build<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html
+</pre></div>
+</div>
+</section>
+<section id="css-example">
+<h3>CSS Example<a class="headerlink" href="#css-example" title="Link to this heading">¶</a></h3>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="c">/* Responsive drawer transition */</span>
+<span class="p">.</span><span class="nc">hamza-sidebar</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">transition</span><span class="p">:</span><span class="w"> </span><span class="k">transform</span><span class="w"> </span><span class="mf">0.3</span><span class="kt">s</span><span class="w"> </span><span class="nb">cubic-bezier</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="admonitions">
+<span id="id1"></span><h2>Admonitions<a class="headerlink" href="#admonitions" title="Link to this heading">¶</a></h2>
+<p>Sphinx callout blocks render with subtle tinted backgrounds, distinct accent borders, and clear typography.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Note Admonition:</strong> Use notes to provide helpful background context or implementation suggestions.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Tip Admonition:</strong> Use tips to recommend performance best practices or keyboard shortcuts.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Warning Admonition:</strong> Alerts users to potential pitfalls or breaking API changes.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p><strong>Danger Admonition:</strong> Emphasizes high-risk operations, deprecations, or security requirements.</p>
+</div>
+</section>
+<section id="tables">
+<span id="id2"></span><h2>Tables<a class="headerlink" href="#tables" title="Link to this heading">¶</a></h2>
+<p>Data tables render with clean horizontal borders, subtle alternating row backgrounds, and bold headers.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Theme Feature Matrix</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Two-Tier Sticky Header</p></td>
+<td><p>Supported</p></td>
+<td><p>White utility top header + sticky navy category bar</p></td>
+</tr>
+<tr class="row-odd"><td><p>Accordion Ice-Blue Sidebar</p></td>
+<td><p>Supported</p></td>
+<td><p>Expandable TOC groups with chevron toggles</p></td>
+</tr>
+<tr class="row-even"><td><p>Color Presets &amp; Dark Mode</p></td>
+<td><p>Supported</p></td>
+<td><p>Instant CSS variable swapping with persistence</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mobile Slide-Over Drawer</p></td>
+<td><p>Supported</p></td>
+<td><p>Accessible drawer sidebar on screens &lt; 992px</p></td>
+</tr>
+<tr class="row-even"><td><p>Built-in Sphinx Search</p></td>
+<td><p>Supported</p></td>
+<td><p>Pill search form integrated with search index</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="inline-accents-term-highlights">
+<h2>Inline Accents &amp; Term Highlights<a class="headerlink" href="#inline-accents-term-highlights" title="Link to this heading">¶</a></h2>
+<p>Key terms can be emphasized with the green accent color using the <code class="docutils literal notranslate"><span class="pre">term</span></code> role or <code class="docutils literal notranslate"><span class="pre">green-highlight</span></code> class:</p>
+<ul class="simple">
+<li><p class="green-highlight"><strong>Two-Tier Navigation</strong> separates global utilities from topical category links.</p></li>
+<li><p>Standard inline literals like <code class="docutils literal notranslate"><span class="pre">html_theme_options</span></code> and <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> are styled with clear contrast.</p></li>
+</ul>
+</section>
+</section>
+
+  </div>
+
+  
+    <nav class="hamza-pager" aria-label="Page navigation">
+        <a href="configuration.html" class="hamza-pager-btn hamza-pager-prev" rel="prev">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <div class="hamza-pager-text">
+            <span class="hamza-pager-sub">Previous</span>
+            <span class="hamza-pager-title">Theme Configuration</span>
+          </div>
+        </a>
+    </nav>
+</article>
+      </div>
+    </main>
+  </div>
+<footer class="hamza-footer">
+  <div class="hamza-footer-container">
+    <div class="hamza-footer-grid">
+      
+      <div class="hamza-footer-col hamza-footer-col-main">
+          <div class="hamza-footer-brand">
+            <span class="hamza-brand-title">
+              Hamza Docs
+            </span>
+          </div>
+            <p class="hamza-footer-desc">
+              A modern, responsive Sphinx documentation theme featuring a two-tier navigation system, sticky category sub-navbar, collapsible ice-blue sidebar, live theme color switcher, and rich component styling.
+            </p>
+          <div class="hamza-footer-contact">
+              <h4 class="hamza-contact-heading">Contact & Support</h4>
+              <div class="hamza-contact-row">
+                <svg class="hamza-contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span>San Francisco, CA, United States</span>
+              </div>
+              <div class="hamza-contact-row">
+                <svg class="hamza-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <a href="mailto:[EMAIL_ADDRESS]">[EMAIL_ADDRESS]</a>
+              </div>
+              <div class="hamza-contact-row">
+                <svg class="hamza-contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+                <span>+1 (555) 019-2834</span>
+              </div>
+          </div>
+          <div class="hamza-footer-social">
+              <h4 class="hamza-social-heading">Connect With Us</h4>
+            <div class="hamza-social-icons">
+                <a href="https://facebook.com" class="hamza-social-btn" aria-label="Facebook" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                </a>
+                <a href="https://x.com" class="hamza-social-btn" aria-label="X (formerly Twitter)" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="https://linkedin.com" class="hamza-social-btn" aria-label="LinkedIn" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 2a2 2 0 11-2 2 2 2 0 012-2z"/></svg>
+                </a>
+                <a href="https://t.me" class="hamza-social-btn" aria-label="Telegram" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .39z"/></svg>
+                </a>
+                <a href="https://youtube.com" class="hamza-social-btn" aria-label="YouTube" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a href="https://instagram.com" class="hamza-social-btn" aria-label="Instagram" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+            </div>
+          </div>
+      </div>
+
+      
+          <div class="hamza-footer-col">
+            <h4 class="hamza-footer-title">Documentation</h4>
+            <ul class="hamza-footer-links">
+                <li><a href="index.html">Getting Started</a></li>
+                <li><a href="installation.html">Installation Guide</a></li>
+                <li><a href="configuration.html">Theme Configuration</a></li>
+                <li><a href="#">Component Showcase</a></li>
+            </ul>
+          </div>
+          <div class="hamza-footer-col">
+            <h4 class="hamza-footer-title">Features</h4>
+            <ul class="hamza-footer-links">
+                <li><a href="configuration.html#two-tier-header">Two-Tier Header</a></li>
+                <li><a href="configuration.html#sticky-subnav">Sticky Category Bar</a></li>
+                <li><a href="configuration.html#sidebar">Ice-Blue Sidebar</a></li>
+                <li><a href="configuration.html#theme-colors">Color Presets</a></li>
+                <li><a href="configuration.html#mobile-responsive">Mobile Drawer</a></li>
+            </ul>
+          </div>
+          <div class="hamza-footer-col">
+            <h4 class="hamza-footer-title">Ecosystem</h4>
+            <ul class="hamza-footer-links">
+                <li><a href="https://www.sphinx-doc.org/">Sphinx Documentation</a></li>
+                <li><a href="installation.html">Installation Guide</a></li>
+                <li><a href="configuration.html">Configuration Guide</a></li>
+                <li><a href="#">UI Showcase</a></li>
+            </ul>
+          </div>
+    </div>
+
+    
+      <div class="hamza-footer-bottom">
+          <div class="hamza-bottom-links">
+              <a href="index.html">Overview</a><span class="hamza-bottom-sep">|</span>
+              <a href="installation.html">Installation</a><span class="hamza-bottom-sep">|</span>
+              <a href="configuration.html">Configuration</a><span class="hamza-bottom-sep">|</span>
+              <a href="#">Showcase</a>
+          </div>
+        <div class="hamza-copyright">
+            © Copyright 2026 Hamza Docs. All Rights Reserved.
+        </div>
+      </div>
+  </div>
+</footer>
+  </body>
+</html>
