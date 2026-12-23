@@ -1,0 +1,18 @@
+/* Isolated extension skin: sphinx_copybutton */
+
+.kabul-article div.highlight button.copybtn {
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--kabul-radius-sm);
+  border: 1px solid var(--kabul-border);
+  background-color: var(--kabul-surface);
+  color: var(--kabul-fg-muted);
+  transition: opacity 150ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.kabul-article div.highlight button.copybtn:hover {
+  background-color: var(--kabul-pill-hover);
+  color: var(--kabul-fg);
+}

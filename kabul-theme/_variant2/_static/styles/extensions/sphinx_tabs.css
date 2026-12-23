@@ -1,0 +1,23 @@
+/* Isolated extension skin: sphinx_tabs */
+
+.kabul-article .sphinx-tabs-tab {
+  font-family: var(--kabul-font-sans);
+  font-size: 13.5px;
+  color: var(--kabul-fg-muted);
+  border-color: transparent;
+  background: transparent;
+}
+
+.kabul-article .sphinx-tabs-tab[aria-selected="true"] {
+  color: var(--kabul-fg);
+  border-color: var(--kabul-border);
+  border-bottom-color: var(--kabul-bg);
+  background-color: var(--kabul-surface);
+  border-radius: var(--kabul-radius-sm) var(--kabul-radius-sm) 0 0;
+}
+
+.kabul-article .sphinx-tabs-panel {
+  border-color: var(--kabul-border);
+  background-color: var(--kabul-surface);
+  border-radius: 0 var(--kabul-radius-card) var(--kabul-radius-card) var(--kabul-radius-card);
+}

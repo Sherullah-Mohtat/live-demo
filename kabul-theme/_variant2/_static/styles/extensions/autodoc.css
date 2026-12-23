@@ -1,0 +1,54 @@
+/* Isolated extension skin: autodoc */
+
+.kabul-article dl.py,
+.kabul-article dl.c,
+.kabul-article dl.cpp,
+.kabul-article dl.js {
+  margin: 22px 0;
+}
+
+.kabul-article dt.sig {
+  max-width: 100%;
+  padding: 10px 14px;
+  overflow-x: auto;
+  border-radius: var(--kabul-radius-pill);
+  border: 1px solid var(--kabul-border);
+  background-color: var(--kabul-surface-subtle);
+  font-family: var(--kabul-font-mono);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--kabul-fg);
+  overflow-wrap: anywhere;
+}
+
+.kabul-article dt.sig .sig-name {
+  font-weight: 600;
+}
+
+.kabul-article dt.sig .sig-param {
+  color: var(--kabul-fg-secondary);
+  overflow-wrap: anywhere;
+}
+
+.kabul-article dl.py > dd {
+  margin: 10px 0 0 16px;
+  padding-left: 14px;
+  border-left: 1px solid var(--kabul-border-subtle);
+}
+
+.kabul-article dl.field-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 12px 0;
+}
+
+.kabul-article dl.field-list > dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kabul-fg-muted);
+}
+
+.kabul-article dl.field-list > dd {
+  margin: 0;
+}

@@ -1,0 +1,52 @@
+/* Isolated extension skin: myst_parser */
+
+.kabul-article .contains-task-list {
+  list-style: none;
+  padding-left: 4px;
+}
+
+.kabul-article .task-list-item-checkbox {
+  margin-right: 8px;
+  accent-color: var(--kabul-fg);
+}
+
+.kabul-article dl.myst,
+.kabul-article dl.simple {
+  margin: 16px 0;
+}
+
+.kabul-article dl.myst dt,
+.kabul-article dl.simple dt {
+  font-weight: 600;
+  color: var(--kabul-fg);
+  margin-top: 10px;
+}
+
+.kabul-article dl.myst dd,
+.kabul-article dl.simple dd {
+  margin-left: 18px;
+  color: var(--kabul-fg-secondary);
+}
+
+.kabul-article blockquote {
+  margin: 18px 0;
+  padding: 6px 16px;
+  border-left: 3px solid var(--kabul-border);
+  color: var(--kabul-fg-muted);
+}
+
+.kabul-article blockquote p {
+  margin: 0;
+  color: inherit;
+}
+
+.kabul-article figure {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.kabul-article figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--kabul-fg-muted);
+}

@@ -1,0 +1,14 @@
+Kabul Test
+==========
+
+A documentation page.
+
+First section
+-------------
+
+Some content.
+
+.. toctree::
+   :caption: Reference
+
+   second

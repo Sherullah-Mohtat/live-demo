@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Changelog &#8212; Documentation</title>
+<script>
+(function () {
+  try {
+    var root = document.documentElement;
+    var savedTheme = localStorage.getItem("kabul-theme");
+    if (savedTheme !== "light" && savedTheme !== "dark" && savedTheme !== "system") savedTheme = "system";
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var resolvedTheme = savedTheme === "system" ? (prefersDark ? "dark" : "light") : savedTheme;
+    if (resolvedTheme !== "dark" && resolvedTheme !== "light") resolvedTheme = "light";
+    root.dataset.theme = resolvedTheme;
+    root.dataset.themePreference = savedTheme;
+
+    var defaultCollapsed = false;
+    var canCollapse = true;
+    var savedCollapsed = localStorage.getItem("kabul-sidebar-collapsed");
+    var isCollapsed = canCollapse ? (savedCollapsed !== null ? savedCollapsed === "true" : defaultCollapsed) : false;
+    root.dataset.sidebarCollapsed = isCollapsed ? "true" : "false";
+
+    var rawGroups = localStorage.getItem("kabul-sidebar-groups");
+    if (rawGroups) {
+      var groups = JSON.parse(rawGroups);
+      window.__KABUL_SIDEBAR_GROUPS__ = groups;
+      var rules = [];
+      for (var gid in groups) {
+        if (Object.prototype.hasOwnProperty.call(groups, gid) && groups[gid] === false) {
+          var safeId = String(gid).replace(/[^a-zA-Z0-9_-]/g, "");
+          if (safeId) {
+            rules.push('[data-kabul-group="' + safeId + '"] .kabul-group-items{display:none;}');
+            rules.push('[data-kabul-group="' + safeId + '"] .kabul-chevron-down{display:none;}');
+            rules.push('[data-kabul-group="' + safeId + '"] .kabul-chevron-right{display:inline-block;}');
+          }
+        }
+      }
+      if (rules.length) {
+        var style = document.createElement("style");
+        style.id = "kabul-prepaint-groups";
+        style.textContent = rules.join("");
+        document.head.appendChild(style);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/theme.css?v=21b77307" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <link rel="icon" href="../_static/favicon.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Python API" href="api.html" /> 
+<link rel="stylesheet" href="../_static/styles/extensions/myst_parser.css" type="text/css" />
+<link rel="stylesheet" href="../_static/styles/extensions/sphinx_design.css" type="text/css" />
+<link rel="stylesheet" href="../_static/styles/extensions/sphinx_copybutton.css" type="text/css" />
+<link rel="stylesheet" href="../_static/styles/extensions/autodoc.css" type="text/css" />
+  </head><body class="kabul-body has-top-header has-secondary-tabs has-right-toc"><div class="kabul-shell"><div class="kabul-sidebar-backdrop" data-kabul-sidebar-backdrop aria-hidden="true"></div><aside class="kabul-sidebar" id="kabul-sidebar" aria-label="Sidebar navigation">
+  <div class="kabul-sidebar-top"><div class="kabul-project-switcher" data-kabul-dropdown>
+      <button
+        type="button"
+        class="kabul-project-switcher-btn"
+        data-kabul-dropdown-trigger
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        <span class="kabul-project-switcher-label">Kabul Theme</span>
+        <svg class="kabul-icon kabul-icon--lucide kabul-icon-xs" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+      </button><div class="kabul-header-dropdown kabul-project-dropdown" data-kabul-dropdown-menu hidden><a class="kabul-header-dropdown-link is-active" href="../index.html">
+            <span>Theme documentation</span><span class="kabul-badge-pill">Stable</span></a><a class="kabul-header-dropdown-link" href="https://www.sphinx-doc.org/">
+            <span>Sphinx documentation</span><span class="kabul-badge-pill">External</span></a></div></div><button
+      type="button"
+      class="kabul-icon-btn kabul-sidebar-collapse-btn"
+      data-kabul-sidebar-collapse
+      aria-label="Collapse sidebar"
+      aria-controls="kabul-sidebar"
+      aria-expanded="true"
+      data-kabul-collapse-label="Collapse sidebar"
+      data-kabul-expand-label="Expand sidebar"
+      title="Collapse sidebar"
+    >
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+    </button><button
+      type="button"
+      class="kabul-icon-btn kabul-sidebar-mobile-close"
+      data-kabul-mobile-toggle
+      data-kabul-mobile-close
+      aria-label="Close navigation menu"
+      aria-controls="kabul-sidebar"
+      aria-expanded="false"
+    >
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+
+  <nav class="kabul-sidebar-nav" aria-label="Documentation sections"><ul class="kabul-nav-list kabul-nav-ungrouped"><li class="kabul-nav-item kabul-nav-depth-0">
+  <a
+    href="../index.html"
+    class="kabul-nav-link"
+    aria-label="Home"
+    data-kabul-tooltip="Home"
+  ><span class="kabul-nav-icon" aria-hidden="true">
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+    </span><span class="kabul-nav-label">Home</span>
+  </a></li></ul><div
+        class="kabul-nav-group"
+        data-kabul-group="group-get-started"
+      ><button
+          type="button"
+          class="kabul-group-header"
+          data-kabul-group-toggle="group-get-started"
+          aria-controls="kabul-group-items-group-get-started"
+          aria-expanded="true"
+        >
+          <span class="kabul-group-title">Get started</span>
+          <span class="kabul-group-chevron" aria-hidden="true">
+            <svg class="kabul-icon kabul-icon--lucide kabul-icon-xs kabul-chevron-down" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="kabul-icon kabul-icon--lucide kabul-icon-xs kabul-chevron-right" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </span>
+        </button><div class="kabul-group-divider" aria-hidden="true"></div>
+        <ul class="kabul-nav-list kabul-group-items" id="kabul-group-items-group-get-started"><li class="kabul-nav-item kabul-nav-depth-0">
+  <a
+    href="../getting-started/installation.html"
+    class="kabul-nav-link"
+    aria-label="Installation"
+    data-kabul-tooltip="Installation"
+  ><span class="kabul-nav-icon" aria-hidden="true">
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16.5 9.4-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+    </span><span class="kabul-nav-label">Installation</span>
+  </a></li><li class="kabul-nav-item kabul-nav-depth-0">
+  <a
+    href="../getting-started/quickstart.html"
+    class="kabul-nav-link"
+    aria-label="Quickstart"
+    data-kabul-tooltip="Quickstart"
+  ><span class="kabul-nav-icon" aria-hidden="true">
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+    </span><span class="kabul-nav-label">Quickstart</span>
+  </a></li></ul>
+      </div><div
+        class="kabul-nav-group"
+        data-kabul-group="group-guides"
+      ><button
+          type="button"
+          class="kabul-group-header"
+          data-kabul-group-toggle="group-guides"
+          aria-controls="kabul-group-items-group-guides"
+          aria-expanded="true"
+        >
+          <span class="kabul-group-title">Guides</span>
+          <span class="kabul-group-chevron" aria-hidden="true">
+            <svg class="kabul-icon kabul-icon--lucide kabul-icon-xs kabul-chevron-down" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="kabul-icon kabul-icon--lucide kabul-icon-xs kabul-chevron-right" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </span>
+        </button><div class="kabul-group-divider" aria-hidden="true"></div>
+        <ul class="kabul-nav-list kabul-group-items" id="kabul-group-items-group-guides"><li class="kabul-nav-item kabul-nav-depth-0">
+  <a
+    href="../guide/configuration.html"
+    class="kabul-nav-link"
+    aria-label="Configuration"
+    data-kabul-tooltip="Configuration"
+  ><span class="kabul-nav-icon" aria-hidden="true">
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+    </span><span class="kabul-nav-label">Configuration</span>
+  </a></li><li class="kabul-nav-item kabul-nav-depth-0">
+  <a
+    href="../guide/navigation.html"
+    class="kabul-nav-link"
+    aria-label="Navigation"
+    data-kabul-tooltip="Navigation"
+  ><span class="kabul-nav-icon" aria-hidden="true">
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+    </span><span class="kabul-nav-label">Navigation</span>
+  </a></li><li class="kabul-nav-item kabul-nav-depth-0">
+  <a
+    href="../guide/icons.html"
+    class="kabul-nav-link"
+    aria-label="Icons"
+    data-kabul-tooltip="Icons"
+  ><span class="kabul-nav-icon" aria-hidden="true">
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+    </span><span class="kabul-nav-label">Icons</span>
+  </a></li><li class="kabul-nav-item kabul-nav-depth-0">
+  <a
+    href="../guide/extensions.html"
+    class="kabul-nav-link"
+    aria-label="Optional extension skins"
+    data-kabul-tooltip="Optional extension skins"
+  ><span class="kabul-nav-icon" aria-hidden="true">
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+    </span><span class="kabul-nav-label">Optional extension skins</span>
+  </a></li></ul>
+      </div><div
+        class="kabul-nav-group has-active"
+        data-kabul-group="group-reference"
+      ><button
+          type="button"
+          class="kabul-group-header"
+          data-kabul-group-toggle="group-reference"
+          aria-controls="kabul-group-items-group-reference"
+          aria-expanded="true"
+        >
+          <span class="kabul-group-title">Reference</span>
+          <span class="kabul-group-chevron" aria-hidden="true">
+            <svg class="kabul-icon kabul-icon--lucide kabul-icon-xs kabul-chevron-down" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <svg class="kabul-icon kabul-icon--lucide kabul-icon-xs kabul-chevron-right" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </span>
+        </button><div class="kabul-group-divider" aria-hidden="true"></div>
+        <ul class="kabul-nav-list kabul-group-items" id="kabul-group-items-group-reference"><li class="kabul-nav-item kabul-nav-depth-0">
+  <a
+    href="configuration.html"
+    class="kabul-nav-link"
+    aria-label="Configuration reference"
+    data-kabul-tooltip="Configuration reference"
+  ><span class="kabul-nav-icon" aria-hidden="true">
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+    </span><span class="kabul-nav-label">Configuration reference</span>
+  </a></li><li class="kabul-nav-item kabul-nav-depth-0">
+  <a
+    href="api.html"
+    class="kabul-nav-link"
+    aria-label="Python API"
+    data-kabul-tooltip="Python API"
+  ><span class="kabul-nav-icon" aria-hidden="true">
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    </span><span class="kabul-nav-label">Python API</span>
+  </a></li><li class="kabul-nav-item kabul-nav-depth-0">
+  <a
+    href="#"
+    class="kabul-nav-link is-active" aria-current="page"
+    aria-label="Changelog"
+    data-kabul-tooltip="Changelog"
+  ><span class="kabul-nav-icon" aria-hidden="true">
+      <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+    </span><span class="kabul-nav-label">Changelog</span>
+  </a></li></ul>
+      </div></nav><div class="kabul-sidebar-footer"><div
+  class="kabul-footer-popover"
+  id="kabul-footer-popover"
+  data-kabul-popover
+  role="dialog"
+  aria-label="Theme settings"
+  hidden
+>
+  <div class="kabul-popover-header">
+    <span class="kabul-popover-subtitle">
+      Kabul Sphinx Theme 0.1.0
+    </span><div class="kabul-theme-segmented" role="radiogroup" aria-label="Color theme">
+      <button
+        type="button"
+        class="kabul-theme-seg-btn"
+        role="radio"
+        aria-checked="true"
+        tabindex="0"
+        data-kabul-theme-choice="system"
+        aria-label="System theme"
+        title="System"
+      >
+        <svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+      </button>
+      <button
+        type="button"
+        class="kabul-theme-seg-btn"
+        role="radio"
+        aria-checked="false"
+        tabindex="-1"
+        data-kabul-theme-choice="light"
+        aria-label="Light theme"
+        title="Light"
+      >
+        <svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <button
+        type="button"
+        class="kabul-theme-seg-btn"
+        role="radio"
+        aria-checked="false"
+        tabindex="-1"
+        data-kabul-theme-choice="dark"
+        aria-label="Dark theme"
+        title="Dark"
+      >
+        <svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div></div>
+
+  <div class="kabul-popover-divider"></div>
+
+  <ul class="kabul-popover-links"><li>
+          <a
+            class="kabul-popover-link"
+            href="../getting-started/installation.html"><span class="kabul-popover-link-icon"><svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16.5 9.4-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg></span><span>Installation</span>
+          </a>
+        </li><li>
+          <a
+            class="kabul-popover-link"
+            href="configuration.html"><span class="kabul-popover-link-icon"><svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span><span>Configuration reference</span>
+          </a>
+        </li><li>
+          <a
+            class="kabul-popover-link"
+            href="https://www.sphinx-doc.org/" target="_blank" rel="noopener noreferrer"><span class="kabul-popover-link-icon"><svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span><span>Sphinx documentation</span>
+          </a>
+        </li></ul>
+</div><button
+      type="button"
+      class="kabul-footer-trigger"
+      data-kabul-popover-trigger
+      aria-controls="kabul-footer-popover"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-label="Theme settings"
+      data-kabul-tooltip="Theme settings"
+    >
+      <span class="kabul-footer-avatar" aria-hidden="true">
+        T
+      </span>
+      <span class="kabul-footer-trigger-label">Theme settings</span>
+    </button>
+  </div></aside><div class="kabul-workspace"><header class="kabul-header" role="banner"><div class="kabul-header-tier1">
+    <div class="kabul-header-left"><button
+        type="button"
+        class="kabul-icon-btn kabul-mobile-menu-btn"
+        data-kabul-mobile-toggle
+        aria-label="Open navigation menu"
+        aria-controls="kabul-sidebar"
+        aria-expanded="false"
+      >
+        <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button><a class="kabul-brand" href="../index.html"><span class="kabul-brand-title">Kabul Sphinx Theme</span>
+      </a>
+    </div><nav class="kabul-primary-nav" aria-label="Primary navigation">
+      <ul class="kabul-primary-nav-list"><li class="kabul-primary-nav-item"><a
+              class="kabul-primary-nav-link"
+              href="../index.html">
+              <span>Home</span></a></li><li class="kabul-primary-nav-item has-dropdown" data-kabul-dropdown><button
+              type="button"
+              class="kabul-primary-nav-link kabul-dropdown-trigger"
+              data-kabul-dropdown-trigger
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <span>Guides</span>
+              <svg class="kabul-icon kabul-icon--lucide kabul-chevron-xs" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="kabul-header-dropdown" data-kabul-dropdown-menu hidden><a
+                  class="kabul-header-dropdown-link"
+                  href="../getting-started/installation.html">
+                  <span>Installation</span></a><a
+                  class="kabul-header-dropdown-link"
+                  href="../getting-started/quickstart.html">
+                  <span>Quickstart</span></a><a
+                  class="kabul-header-dropdown-link"
+                  href="../guide/configuration.html">
+                  <span>Configuration</span></a><a
+                  class="kabul-header-dropdown-link"
+                  href="../guide/navigation.html">
+                  <span>Navigation</span></a><a
+                  class="kabul-header-dropdown-link"
+                  href="../guide/icons.html">
+                  <span>Icons</span></a><a
+                  class="kabul-header-dropdown-link"
+                  href="../guide/extensions.html">
+                  <span>Extensions</span></a></div></li><li class="kabul-primary-nav-item"><a
+              class="kabul-primary-nav-link"
+              href="api.html">
+              <span>API</span></a></li><li class="kabul-primary-nav-item"><a
+              class="kabul-primary-nav-link is-active"
+              href="#" aria-current="page">
+              <span>Changelog</span></a></li></ul>
+    </nav><div class="kabul-header-right"><a
+          class="kabul-header-cta"
+          href="https://www.sphinx-doc.org/" target="_blank" rel="noopener noreferrer">
+          <span>Sphinx docs</span><svg class="kabul-icon kabul-icon--lucide kabul-icon-xs" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a><button
+        type="button"
+        class="kabul-icon-btn kabul-search-trigger"
+        data-kabul-search-trigger
+        aria-label="Search documentation"
+        title="Search (Ctrl+K or Cmd+K)"
+      >
+        <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button><div class="kabul-header-utility" data-kabul-dropdown>
+        <button
+          type="button"
+          class="kabul-icon-btn"
+          data-kabul-dropdown-trigger
+          aria-haspopup="true"
+          aria-label="Display settings"
+          aria-expanded="false"
+          title="Display settings"
+        >
+          <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        </button>
+        <div class="kabul-header-dropdown kabul-header-dropdown--right kabul-utility-popover" data-kabul-dropdown-menu hidden>
+          <div class="kabul-popover-section-title">Appearance</div>
+          <div class="kabul-theme-segmented" role="radiogroup" aria-label="Color theme">
+            <button type="button" class="kabul-theme-seg-btn" role="radio" aria-checked="true" tabindex="0" data-kabul-theme-choice="system" aria-label="System theme" title="System">
+              <svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </button>
+            <button type="button" class="kabul-theme-seg-btn" role="radio" aria-checked="false" tabindex="-1" data-kabul-theme-choice="light" aria-label="Light theme" title="Light">
+              <svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </button>
+            <button type="button" class="kabul-theme-seg-btn" role="radio" aria-checked="false" tabindex="-1" data-kabul-theme-choice="dark" aria-label="Dark theme" title="Dark">
+              <svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div></div>
+  </div><div class="kabul-header-tier2"><nav class="kabul-subnav" aria-label="Section navigation">
+      <ul class="kabul-subnav-list"><li class="kabul-subnav-item">
+          <a
+            class="kabul-subnav-link"
+            href="../index.html">
+            Home
+          </a>
+        </li><li class="kabul-subnav-item">
+          <a
+            class="kabul-subnav-link"
+            href="../getting-started/installation.html">
+            Get started
+          </a>
+        </li><li class="kabul-subnav-item">
+          <a
+            class="kabul-subnav-link"
+            href="../guide/configuration.html">
+            Guides
+          </a>
+        </li><li class="kabul-subnav-item">
+          <a
+            class="kabul-subnav-link is-active"
+            href="configuration.html" aria-current="page">
+            Reference
+          </a>
+        </li></ul>
+    </nav>
+  </div></header><div class="kabul-body-row">
+      <main class="kabul-main" id="main-content" data-kabul-table-label="Scrollable table">
+        <div class="kabul-main-inner"><article class="kabul-article body">
+  <section id="changelog">
+<h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
+<p>All notable changes to Kabul Sphinx Theme are recorded here.</p>
+<section id="initial-release">
+<h2>0.1.0 — Initial release<a class="headerlink" href="#initial-release" title="Link to this heading">¶</a></h2>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Two-tier sticky header with primary navigation, dropdowns, optional CTA,
+search trigger, utility menu, and scrollable section tabs.</p></li>
+<li><p>Collapsible left sidebar with grouped, persisted sections, active/ancestor
+states, icon rail, project switcher, footer popover, and mobile drawer.</p></li>
+<li><p>Light, dark, and system appearance modes applied before first paint and
+synchronized with the operating system preference.</p></li>
+<li><p>Right-hand local TOC with scroll spy and a copy-page action.</p></li>
+<li><p>Pluggable inline SVG icons through <code class="docutils literal notranslate"><span class="pre">render_icon</span></code>, including library stroke
+profiles, sidebar maps, inline custom SVG, and an icon-free layout mode.</p></li>
+<li><p>Automatically detected, isolated extension stylesheets for MyST Parser,
+Sphinx Design, sphinx-copybutton, sphinx-tabs, and autodoc.</p></li>
+<li><p>Documentation, demo site, and automated tests.</p></li>
+<li><p>Console CLI entry point (<code class="docutils literal notranslate"><span class="pre">kabul-sphinx-theme</span> <span class="pre">-v</span></code> / <code class="docutils literal notranslate"><span class="pre">--version</span></code>).</p></li>
+</ul>
+</section>
+<section id="package-metadata">
+<h3>Package metadata<a class="headerlink" href="#package-metadata" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Sphinx HTML theme entry point <code class="docutils literal notranslate"><span class="pre">kabul_sphinx_theme</span></code>.</p></li>
+<li><p>Console script entry point <code class="docutils literal notranslate"><span class="pre">kabul-sphinx-theme</span></code>.</p></li>
+<li><p>Python 3.9+ support and Sphinx 6+ compatibility.</p></li>
+<li><p>Package data for templates, JavaScript, core styles, and extension skins.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+</article><nav class="kabul-pagination" aria-label="Page navigation">
+            <div class="kabul-pagination-prev"><a class="kabul-page-link" href="api.html" rel="prev">
+                <span class="kabul-page-dir">
+                  <svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                  Previous
+                </span>
+                <span class="kabul-page-title">Python API</span>
+              </a></div>
+            <div class="kabul-pagination-next"></div>
+          </nav><footer class="kabul-footer" role="contentinfo">
+  <div class="kabul-footer-inner"><span class="kabul-footer-copy">&#169; Copyright
+          2026, Sherullah Mohtat.</span><span class="kabul-footer-sphinx">Built with <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener noreferrer">Sphinx</a> 9.2.0.</span></div>
+</footer></div>
+      </main><aside class="kabul-right-toc" aria-label="On this page">
+  <div class="kabul-right-toc-inner">
+    <div class="kabul-right-toc-title">On this page</div>
+    <nav class="kabul-toc-tree" data-kabul-toc-spy aria-label="Table of contents">
+      <ul>
+<li><a class="reference internal" href="#">Changelog</a><ul>
+<li><a class="reference internal" href="#initial-release">0.1.0 — Initial release</a><ul>
+<li><a class="reference internal" href="#added">Added</a></li>
+<li><a class="reference internal" href="#package-metadata">Package metadata</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+    <div class="kabul-right-toc-actions">
+      <button
+        type="button"
+        class="kabul-copy-page-btn"
+        data-kabul-copy-page
+        data-kabul-copy-label-default="Copy page"
+        data-kabul-copy-label-done="Copied"
+      >
+        <span class="kabul-copy-icon-default"><svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></span>
+        <span class="kabul-copy-icon-done" hidden><svg class="kabul-icon kabul-icon--lucide kabul-icon-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span data-kabul-copy-label>Copy page</span>
+      </button>
+    </div>
+  </div>
+</aside></div>
+  </div>
+</div><div
+  class="kabul-search-modal"
+  id="kabul-search-modal"
+  data-kabul-search-modal
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search documentation"
+  hidden
+>
+  <div class="kabul-search-backdrop" data-kabul-search-close></div>
+  <div class="kabul-search-dialog">
+    <form class="kabul-search-form" action="../search.html" method="get">
+      <span class="kabul-search-form-icon" aria-hidden="true">
+        <svg class="kabul-icon kabul-icon--lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </span>
+      <input
+        type="search"
+        name="q"
+        class="kabul-search-input"
+        data-kabul-search-input
+        placeholder="Search documentation..."
+        aria-label="Search documentation"
+        autocomplete="off"
+      />
+      <kbd class="kabul-kbd">ESC</kbd>
+    </form>
+    <div class="kabul-search-hint">
+      Press Enter to view full search results.
+    </div>
+  </div>
+</div><script src="../_static/scripts/theme.js" defer></script>
+  </body>
+</html>

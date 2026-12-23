@@ -1,0 +1,44 @@
+/* Isolated extension skin: sphinx_design */
+
+[data-theme="light"] {
+  --sd-color-primary: var(--kabul-fg);
+  --sd-color-primary-text: var(--kabul-bg);
+  --sd-color-card-background: var(--kabul-surface);
+  --sd-color-card-border: var(--kabul-border);
+  --sd-color-card-border-hover: var(--kabul-fg-muted);
+  --sd-color-card-text: var(--kabul-fg-secondary);
+  --sd-color-tabs-label-active: var(--kabul-fg);
+  --sd-color-tabs-label-inactive: var(--kabul-fg-muted);
+  --sd-color-tabs-underline-active: var(--kabul-fg);
+  --sd-color-tabs-overline: var(--kabul-border-subtle);
+}
+
+[data-theme="dark"] {
+  --sd-color-primary: var(--kabul-fg);
+  --sd-color-primary-text: var(--kabul-bg);
+  --sd-color-card-background: var(--kabul-surface);
+  --sd-color-card-border: var(--kabul-border);
+  --sd-color-card-border-hover: var(--kabul-fg-muted);
+  --sd-color-card-text: var(--kabul-fg-secondary);
+  --sd-color-tabs-label-active: var(--kabul-fg);
+  --sd-color-tabs-label-inactive: var(--kabul-fg-muted);
+  --sd-color-tabs-underline-active: var(--kabul-fg);
+  --sd-color-tabs-overline: var(--kabul-border);
+}
+
+.kabul-article .sd-card {
+  border-radius: var(--kabul-radius-card);
+  border-color: var(--kabul-border);
+  background-color: var(--kabul-surface);
+  box-shadow: none;
+}
+
+.kabul-article .sd-card-hover:hover {
+  border-color: var(--kabul-fg-muted);
+  transform: none;
+}
+
+.kabul-article .sd-dropdown {
+  border-radius: var(--kabul-radius-card);
+  border-color: var(--kabul-border);
+}

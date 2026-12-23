@@ -1,0 +1,9 @@
+Second Page
+===========
+
+Second page content.
+
+Details
+-------
+
+More content.
