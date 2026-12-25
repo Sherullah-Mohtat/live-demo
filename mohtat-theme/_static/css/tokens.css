@@ -77,7 +77,12 @@
   --mht-z-topbar: 40;
   --mht-z-backdrop: 55;
   --mht-z-drawer: 60;
+  --mht-z-assistant-backdrop: 65;
+  --mht-z-assistant: 70;
   --mht-z-modal: 80;
+
+  /* Assistant Drawer */
+  --mht-assistant-width: 400px;
 
   /* Radii */
   --mht-radius-sm: 4px;

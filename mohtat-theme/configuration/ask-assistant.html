@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-mode="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mht-search-index" content="../searchindex.js">
+  <meta name="mht-search-page" content="../search.html">
+  <meta name="mht-root" content="../index.html">
+  <meta name="mht-default-mode" content="auto">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Ask Assistant &amp; RAG Integration — mohtat-sphinx-theme</title>
+  <link rel="icon" type="image/png" href="../_static/sherullah.png">
+  <link rel="shortcut icon" type="image/png" href="../_static/sherullah.png">
+  <link rel="apple-touch-icon" href="../_static/sherullah.png">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('mohtat-theme-mode');
+        var mode = stored || "auto";
+        if (mode !== 'light' && mode !== 'dark' && mode !== 'auto') mode = 'auto';
+        var resolved = mode;
+        if (mode === 'auto') {
+          resolved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-mode', mode);
+        if (localStorage.getItem('mohtat-sidebar-collapsed') === 'true') {
+          document.documentElement.classList.add('mht-sidebar-is-collapsed');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../_static/css/tokens.css">
+  <link rel="stylesheet" href="../_static/css/layout.css">
+  <link rel="stylesheet" href="../_static/css/components.css">
+  <link rel="stylesheet" href="../_static/css/content.css">
+  <link rel="stylesheet" href="../_static/css/pygments.css">
+        <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+        <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=12dd5329" />
+  <style>
+    :root {
+      --mht-content-max-width: 860px;
+    }
+  </style>
+</head>
+<body class="mht-body">
+  <a class="mht-skip-link" href="#mht-main-content">Skip to main content</a>
+    <header class="mht-topbar" role="banner">
+  <div class="mht-topbar-inner">
+    <a class="mht-topbar-brand mht-topbar-home"
+       href="../index.html"
+       aria-label="Home"
+       title="Home">
+      <svg class="mht-topbar-home-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"></path>
+        <polyline points="9 21 9 12 15 12 15 21"></polyline>
+      </svg>
+    </a>
+      <nav class="mht-tabbar" aria-label="Primary tab bar">
+  <ul class="mht-tabbar-list"><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../index.html"
+           
+           >
+          <span class="mht-tabbar-label">Overview</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../getting-started/index.html"
+           
+           >
+          <span class="mht-tabbar-label">Getting Started</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link is-active"
+           href="index.html"
+           aria-current="page"
+           >
+          <span class="mht-tabbar-label">Configuration</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../layout-and-design/index.html"
+           
+           >
+          <span class="mht-tabbar-label">Layout</span>
+        </a>
+      </li><li class="mht-tabbar-item">
+        <a class="mht-tabbar-link"
+           href="../reference/index.html"
+           
+           >
+          <span class="mht-tabbar-label">Reference</span>
+        </a>
+      </li>
+  </ul>
+</nav>
+  </div>
+</header>
+
+  <div class="mht-shell" id="mht-shell">
+    <aside class="mht-left-sidebar" id="mht-left-sidebar" aria-label="Documentation navigation">
+  <div class="mht-left-sidebar-inner">
+    <div class="mht-drawer-header">
+      <span class="mht-drawer-title">mohtat-sphinx-theme</span>
+      <button type="button" class="mht-icon-btn mht-drawer-close" data-mht-close-drawers aria-label="Close navigation">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="mht-sidebar-search">
+      <button type="button" class="mht-search-pill" data-mht-open-search aria-label="Search documentation (Command+K)">
+        <span class="mht-search-pill-left">
+          <svg class="mht-search-pill-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="mht-search-pill-text">Search</span>
+        </span>
+        <span class="mht-kbd-combo" aria-hidden="true">
+          <kbd class="mht-kbd" data-mht-mod-key>⌘</kbd>
+          <span class="mht-kbd-plus">+</span>
+          <kbd class="mht-kbd">K</kbd>
+        </span>
+      </button>
+    </div>
+
+    <nav class="mht-nav-tree" id="mht-nav-tree" aria-label="Main navigation">
+          <p class="caption" role="heading" aria-level="2"><span class="caption-text">MOHTAT SPHINX THEME</span></p>
+        <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started/quickstart.html">Quickstart</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Configuration</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="theme-options.html">Configuration &amp; <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tab-bar-and-icons.html">Tab Bar and Icons (sherullah.png)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="navigation-and-search.html">Navigation and Search</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Ask Assistant &amp; RAG Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../layout-and-design/index.html">Layout &amp; Design</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../layout-and-design/responsive-breakpoints.html">Responsive Breakpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../layout-and-design/light-dark-modes.html">Light, Dark, and System Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../layout-and-design/content-components.html">Content Components</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/template-blocks.html">Template Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/css-tokens.html">CSS Custom Properties</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+  </div>
+</aside>
+
+    <div class="mht-main-column">
+      <div class="mht-toolbar">
+  <div class="mht-toolbar-left">
+    <button type="button"
+            class="mht-icon-btn mht-sidebar-toggle"
+            id="mht-sidebar-toggle"
+            aria-label="Toggle navigation sidebar"
+            aria-controls="mht-left-sidebar"
+            aria-expanded="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mht-toolbar-right">
+    <button type="button"
+            class="mht-icon-btn mht-fullscreen-toggle"
+            id="mht-fullscreen-toggle"
+            aria-label="Toggle fullscreen mode"
+            title="Toggle fullscreen mode">
+      <svg class="mht-icon-expand" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <polyline points="3 9 3 3 9 3"></polyline>
+        <polyline points="21 15 21 21 15 21"></polyline>
+      </svg>
+      <svg class="mht-icon-compress" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20"></polyline>
+        <polyline points="20 10 14 10 14 4"></polyline>
+        <polyline points="14 20 14 14 20 14"></polyline>
+        <polyline points="10 4 10 10 4 10"></polyline>
+      </svg>
+    </button>
+    <button type="button"
+            class="mht-icon-btn mht-theme-toggle"
+            id="mht-theme-toggle"
+            data-theme-mode="auto"
+            aria-label="Cycle color mode: auto, light, dark"
+            title="Color mode: System (auto)">
+      <svg class="mht-icon-theme mht-icon-theme-auto" data-theme-icon="auto" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+      </svg>
+      <svg class="mht-icon-theme mht-icon-theme-light" data-theme-icon="light" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <line x1="12" y1="2" x2="12" y2="4"></line>
+        <line x1="12" y1="20" x2="12" y2="22"></line>
+        <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+        <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+        <line x1="2" y1="12" x2="4" y2="12"></line>
+        <line x1="20" y1="12" x2="22" y2="12"></line>
+        <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+        <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+      </svg>
+      <svg class="mht-icon-theme mht-icon-theme-dark" data-theme-icon="dark" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+    <button type="button"
+            class="mht-icon-btn mht-mobile-search-btn"
+            data-mht-open-search
+            aria-label="Search documentation"
+            title="Search">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+    <button type="button"
+            class="mht-assistant-trigger"
+            id="mht-assistant-trigger"
+            data-mht-open-assistant
+            aria-label="Ask Assistant (⌘I)"
+            aria-controls="mht-assistant-drawer"
+            aria-expanded="false"
+            title="Ask Assistant (⌘I)">
+      <svg class="mht-assistant-trigger-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+        <path d="M5 19l1-2.5L8.5 15 6 14l-1-2.5L4 14l-2.5 1L4 16.5 5 19z"></path>
+      </svg>
+      <span class="mht-assistant-trigger-label">Ask Assistant</span>
+      <span class="mht-kbd-combo mht-assistant-kbd" aria-hidden="true">
+        <kbd class="mht-kbd" data-mht-mod-key>⌘</kbd><span class="mht-kbd-plus" data-mht-mod-plus hidden>+</span><kbd class="mht-kbd">I</kbd>
+      </span>
+    </button>
+    <button type="button"
+            class="mht-icon-btn mht-toc-toggle"
+            id="mht-toc-toggle"
+            aria-label="Toggle table of contents"
+            aria-controls="mht-right-sidebar"
+            aria-expanded="false"
+            title="Contents">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="8" y1="6" x2="20" y2="6"></line>
+        <line x1="8" y1="12" x2="20" y2="12"></line>
+        <line x1="8" y1="18" x2="20" y2="18"></line>
+        <circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"></circle>
+        <circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"></circle>
+        <circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </button>
+  </div>
+</div>
+
+      <main id="mht-main-content" class="mht-main" tabindex="-1">
+        <div class="mht-article-container">
+          <article class="mht-article" role="main">
+            
+  <section id="ask-assistant-rag-integration">
+<h1>Ask Assistant &amp; RAG Integration<a class="headerlink" href="#ask-assistant-rag-integration" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">mohtat-sphinx-theme</span></code> includes a built-in <strong>Ask Assistant</strong> drawer (<code class="docutils literal notranslate"><span class="pre">⌘I</span></code> / <code class="docutils literal notranslate"><span class="pre">Ctrl+I</span></code>) designed to connect your Sphinx documentation to any RAG pipeline, LLM proxy, or custom AI agent backend.</p>
+<section id="trigger-shortcut-and-responsive-drawer-behavior">
+<h2>Trigger, Shortcut, and Responsive Drawer Behavior<a class="headerlink" href="#trigger-shortcut-and-responsive-drawer-behavior" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Header Toolbar Button</strong>: An <strong>Ask Assistant</strong> button sits directly next to the Search button in the top toolbar and displays <code class="docutils literal notranslate"><span class="pre">⌘I</span></code> on macOS or <code class="docutils literal notranslate"><span class="pre">Ctrl+I</span></code> on Windows and Linux.</p></li>
+<li><p><strong>Global Keyboard Shortcut</strong>: Press <code class="docutils literal notranslate"><span class="pre">Cmd</span> <span class="pre">+</span> <span class="pre">I</span></code> (macOS) or <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">I</span></code> (Windows/Linux) anywhere on the page to toggle the drawer. The shortcut ignores keystrokes while typing inside other inputs, textareas, or <code class="docutils literal notranslate"><span class="pre">contenteditable</span></code> elements, except inside the assistant input itself. Press <code class="docutils literal notranslate"><span class="pre">Escape</span></code> at any time to close the drawer and return focus to the trigger.</p></li>
+<li><p><strong>Responsive Layout</strong>:
+- <strong>Desktop (``&gt; 1100px``)</strong>: Slides in from the right as a <code class="docutils literal notranslate"><span class="pre">400px</span></code> side-by-side panel without obscuring the page backdrop so readers can reference documentation while chatting.
+- <strong>Tablet (``&lt;= 1100px``)</strong>: Converts into an overlay drawer with a dimmed backdrop (<code class="docutils literal notranslate"><span class="pre">var(--mht-backdrop)</span></code>).
+- <strong>Mobile (``&lt;= 640px``)</strong>: Expands up to <code class="docutils literal notranslate"><span class="pre">100%</span></code> viewport width for comfortable reading and typing.</p></li>
+<li><p><strong>Session Persistence</strong>: Chat messages and source citation chips are stored in <code class="docutils literal notranslate"><span class="pre">sessionStorage</span></code> so conversations survive navigation between documentation pages during the same browser session.</p></li>
+<li><p><strong>Unconfigured Fallback</strong>: When neither <code class="docutils literal notranslate"><span class="pre">ask_assistant_endpoint</span></code> nor <code class="docutils literal notranslate"><span class="pre">window.MohtatAssistantAdapter</span></code> is configured, the drawer displays a friendly setup guide with a link to this Configuration documentation.</p></li>
+</ul>
+</section>
+<section id="html-theme-options-reference">
+<h2><code class="docutils literal notranslate"><span class="pre">html_theme_options</span></code> Reference<a class="headerlink" href="#html-theme-options-reference" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 14.0%" />
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable_ask_assistant</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Enables or disables the Ask Assistant toolbar button, shortcut, and drawer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ask_assistant_title</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Ask</span> <span class="pre">Assistant&quot;</span></code></p></td>
+<td><p>Title displayed in the drawer header and <code class="docutils literal notranslate"><span class="pre">aria-label</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ask_assistant_placeholder</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;Ask</span> <span class="pre">a</span> <span class="pre">question</span> <span class="pre">about</span> <span class="pre">the</span> <span class="pre">docs...&quot;</span></code></p></td>
+<td><p>Placeholder text for the auto-growing chat <code class="docutils literal notranslate"><span class="pre">&lt;textarea&gt;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ask_assistant_endpoint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code> JSON URL for your RAG or AI agent backend.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ask_assistant_headers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Optional custom HTTP headers sent with <code class="docutils literal notranslate"><span class="pre">POST</span></code> requests (never put secret API keys here).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ask_assistant_starter_prompts</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Clickable starter prompt buttons shown when the chat history is empty.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ask_assistant_disclaimer</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;AI</span> <span class="pre">answers</span> <span class="pre">may</span> <span class="pre">be</span> <span class="pre">inaccurate.</span> <span class="pre">Verify</span> <span class="pre">with</span> <span class="pre">the</span> <span class="pre">documentation.&quot;</span></code></p></td>
+<td><p>Footer disclaimer text below the input box (set <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> to hide).</p></td>
+</tr>
+</tbody>
+</table>
+<section id="example-conf-py-configuration">
+<h3>Example <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> Configuration<a class="headerlink" href="#example-conf-py-configuration" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">html_theme_options</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"enable_ask_assistant"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"ask_assistant_title"</span><span class="p">:</span> <span class="s2">"Docs Assistant"</span><span class="p">,</span>
+    <span class="s2">"ask_assistant_placeholder"</span><span class="p">:</span> <span class="s2">"Ask a question about the docs..."</span><span class="p">,</span>
+    <span class="s2">"ask_assistant_endpoint"</span><span class="p">:</span> <span class="s2">"https://api.example.com/v1/docs/ask"</span><span class="p">,</span>
+    <span class="s2">"ask_assistant_headers"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"X-Docs-Site"</span><span class="p">:</span> <span class="s2">"my-project"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"ask_assistant_starter_prompts"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">"How do I install the package?"</span><span class="p">,</span>
+        <span class="s2">"How do I customize Light and Dark mode tokens?"</span><span class="p">,</span>
+        <span class="s2">"Show an example conf.py setup"</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="s2">"ask_assistant_disclaimer"</span><span class="p">:</span> <span class="s2">"AI answers may be inaccurate. Verify with the documentation."</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="default-request-and-response-json-schema">
+<h2>Default Request and Response JSON Schema<a class="headerlink" href="#default-request-and-response-json-schema" title="Link to this heading">¶</a></h2>
+<p>When <code class="docutils literal notranslate"><span class="pre">ask_assistant_endpoint</span></code> is configured, the browser sends an HTTP <code class="docutils literal notranslate"><span class="pre">POST</span></code> request with <code class="docutils literal notranslate"><span class="pre">Content-Type:</span> <span class="pre">application/json</span></code>:</p>
+<section id="request-body">
+<h3>Request Body<a class="headerlink" href="#request-body" title="Link to this heading">¶</a></h3>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"query"</span><span class="p">:</span><span class="w"> </span><span class="s2">"How do I customize CSS tokens?"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"history"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span><span class="w"> </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hello"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"assistant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hi! How can I help with the docs?"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"context"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"page_title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CSS Custom Properties — mohtat-sphinx-theme"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"page_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://docs.example.com/reference/css-tokens.html"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mohtat-sphinx-theme"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="response-body">
+<h3>Response Body<a class="headerlink" href="#response-body" title="Link to this heading">¶</a></h3>
+<p>Your endpoint should return JSON matching this schema:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"answer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Create `_static/custom.css` and override `--mht-accent`.\n\n```css\n:root {\n  --mht-accent: #0f766e;\n}\n```"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CSS Custom Properties"</span><span class="p">,</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reference/css-tokens.html"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Assistant messages safely render paragraphs, bullet lists, inline code, fenced code blocks (with a Copy button), and validated links without <code class="docutils literal notranslate"><span class="pre">innerHTML</span></code>. Any entries in <code class="docutils literal notranslate"><span class="pre">sources</span></code> render as clickable citation chips below the answer.</p>
+</section>
+</section>
+<section id="minimal-fastapi-python-rag-backend-example">
+<h2>Minimal FastAPI / Python RAG Backend Example<a class="headerlink" href="#minimal-fastapi-python-rag-backend-example" title="Link to this heading">¶</a></h2>
+<p>Below is a minimal Python backend using <a class="reference external" href="https://fastapi.tiangolo.com/">FastAPI</a> that accepts the default request schema, reads your LLM API key from a server-side environment variable, and enables CORS for your documentation origin:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">FastAPI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.middleware.cors</span><span class="w"> </span><span class="kn">import</span> <span class="n">CORSMiddleware</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">FastAPI</span><span class="p">()</span>
+
+<span class="c1"># Restrict allow_origins to your published documentation domain(s)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span>
+    <span class="n">CORSMiddleware</span><span class="p">,</span>
+    <span class="n">allow_origins</span><span class="o">=</span><span class="p">[</span><span class="s2">"https://docs.example.com"</span><span class="p">],</span>
+    <span class="n">allow_methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"POST"</span><span class="p">,</span> <span class="s2">"OPTIONS"</span><span class="p">],</span>
+    <span class="n">allow_headers</span><span class="o">=</span><span class="p">[</span><span class="s2">"Content-Type"</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">HistoryMessage</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">role</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">content</span><span class="p">:</span> <span class="nb">str</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">PageContext</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">page_title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">page_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">project</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AskRequest</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">query</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">history</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">HistoryMessage</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">context</span><span class="p">:</span> <span class="n">PageContext</span> <span class="o">=</span> <span class="n">PageContext</span><span class="p">()</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"/v1/docs/ask"</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">ask_docs</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="n">AskRequest</span><span class="p">):</span>
+    <span class="n">api_key</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"LLM_API_KEY"</span><span class="p">]</span>  <span class="c1"># Kept strictly on the server</span>
+    <span class="c1"># 1. Retrieve relevant documentation chunks for payload.query</span>
+    <span class="c1"># 2. Call your LLM provider with api_key, retrieved chunks, and payload.history</span>
+    <span class="n">answer</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Here is an answer for **</span><span class="si">{</span><span class="n">payload</span><span class="o">.</span><span class="n">query</span><span class="si">}</span><span class="s2">** based on "</span>
+        <span class="sa">f</span><span class="s2">"`</span><span class="si">{</span><span class="n">payload</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">project</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'the docs'</span><span class="si">}</span><span class="s2">`."</span>
+    <span class="p">)</span>
+    <span class="n">sources</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"title"</span><span class="p">:</span> <span class="s2">"Quickstart"</span><span class="p">,</span> <span class="s2">"url"</span><span class="p">:</span> <span class="s2">"getting-started/quickstart.html"</span><span class="p">},</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"answer"</span><span class="p">:</span> <span class="n">answer</span><span class="p">,</span> <span class="s2">"sources"</span><span class="p">:</span> <span class="n">sources</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="custom-js-hook-window-mohtatassistantadapter">
+<h2>Custom JS Hook: <code class="docutils literal notranslate"><span class="pre">window.MohtatAssistantAdapter</span></code><a class="headerlink" href="#custom-js-hook-window-mohtatassistantadapter" title="Link to this heading">¶</a></h2>
+<p>For custom authentication flows, client-side proxies, or custom response mapping, define <code class="docutils literal notranslate"><span class="pre">window.MohtatAssistantAdapter</span></code> in <code class="docutils literal notranslate"><span class="pre">_static/custom.js</span></code> and register it via <code class="docutils literal notranslate"><span class="pre">html_js_files</span></code> in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>.</p>
+<ol class="arabic">
+<li><p>Create <code class="docutils literal notranslate"><span class="pre">docs/source/_static/custom.js</span></code>:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nb">window</span><span class="p">.</span><span class="nx">MohtatAssistantAdapter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">query</span><span class="p">,</span><span class="w"> </span><span class="nx">history</span><span class="p">,</span><span class="w"> </span><span class="nx">context</span><span class="p">,</span><span class="w"> </span><span class="nx">signal</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"https://proxy.example.com/chat"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">credentials</span><span class="o">:</span><span class="w"> </span><span class="s2">"include"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">question</span><span class="o">:</span><span class="w"> </span><span class="nx">query</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="nx">history</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">page</span><span class="o">:</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">page_url</span><span class="p">,</span>
+<span class="w">    </span><span class="p">}),</span>
+<span class="w">    </span><span class="nx">signal</span><span class="p">,</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`Assistant request failed (</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">)`</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">answer</span><span class="o">:</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">reply</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">sources</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">citations</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">[]).</span><span class="nx">map</span><span class="p">((</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">      </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">label</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">href</span><span class="p">,</span>
+<span class="w">    </span><span class="p">})),</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</li>
+<li><p>Register <code class="docutils literal notranslate"><span class="pre">custom.js</span></code> in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">html_static_path</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"_static"</span><span class="p">]</span>
+<span class="n">html_js_files</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"custom.js"</span><span class="p">]</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>When <code class="docutils literal notranslate"><span class="pre">window.MohtatAssistantAdapter</span></code> is defined, it takes precedence over <code class="docutils literal notranslate"><span class="pre">ask_assistant_endpoint</span></code>.</p>
+</section>
+<section id="security-best-practices">
+<h2>Security Best Practices<a class="headerlink" href="#security-best-practices" title="Link to this heading">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Never put secret API keys in ``ask_assistant_headers`` or ``_static/custom.js``.</strong>
+Everything in <code class="docutils literal notranslate"><span class="pre">html_theme_options</span></code> and <code class="docutils literal notranslate"><span class="pre">_static/</span></code> is shipped as static HTML/JS to every visitor’s browser.</p>
+</div>
+<ul class="simple">
+<li><p><strong>Keep API Keys Server-Side</strong>: Always terminate requests at your own backend proxy (such as the FastAPI example above) where provider keys live in server environment variables or secret managers.</p></li>
+<li><p><strong>Lock Down CORS</strong>: Configure <code class="docutils literal notranslate"><span class="pre">Access-Control-Allow-Origin</span></code> on your backend to allow only your exact documentation origins rather than <code class="docutils literal notranslate"><span class="pre">*</span></code>.</p></li>
+<li><p><strong>Rate Limit &amp; Validate</strong>: Enforce per-IP rate limits, input length caps, and authentication (e.g., short-lived session cookies) on your backend endpoint.</p></li>
+<li><p><strong>Safe Client Rendering</strong>: The assistant drawer builds all message nodes via DOM APIs (<code class="docutils literal notranslate"><span class="pre">createElement</span></code> / <code class="docutils literal notranslate"><span class="pre">createTextNode</span></code>) without <code class="docutils literal notranslate"><span class="pre">innerHTML</span></code> and rejects <code class="docutils literal notranslate"><span class="pre">javascript:</span></code> / <code class="docutils literal notranslate"><span class="pre">data:</span></code> URLs in both markdown links and citation chips.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </article>
+            <nav class="mht-prev-next" aria-label="Page navigation">
+  <a class="mht-pn-card mht-pn-prev" href="navigation-and-search.html" rel="prev">
+    <span class="mht-pn-chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </span>
+    <span class="mht-pn-meta">
+      <span class="mht-pn-label">Previous</span>
+      <span class="mht-pn-title">Navigation and Search</span>
+    </span>
+  </a>
+  <a class="mht-pn-card mht-pn-next" href="../layout-and-design/index.html" rel="next">
+    <span class="mht-pn-meta">
+      <span class="mht-pn-label">Next</span>
+      <span class="mht-pn-title">Layout &amp; Design</span>
+    </span>
+    <span class="mht-pn-chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </span>
+  </a>
+</nav>
+        </div>
+
+        <footer class="mht-footer" role="contentinfo">
+  <div class="mht-footer-inner">
+      <span class="mht-footer-author">By Sherullah Mohtat</span>
+      <span class="mht-footer-copyright">© Copyright 2026 Sherullah Mohtat.</span>
+  </div>
+</footer>
+      </main>
+    </div>
+      <aside class="mht-right-sidebar" id="mht-right-sidebar" aria-label="On this page">
+  <div class="mht-right-sidebar-inner">
+    <div class="mht-toc-header">
+      <div class="mht-toc-title-row">
+        <svg class="mht-toc-title-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <circle cx="3.5" cy="6" r="1" fill="currentColor" stroke="none"></circle>
+          <circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"></circle>
+          <circle cx="3.5" cy="18" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span class="mht-toc-title-text">Contents</span>
+      </div>
+      <button type="button" class="mht-icon-btn mht-drawer-close" data-mht-close-drawers aria-label="Close contents">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mht-toc-nav" id="mht-toc-nav" aria-label="Table of contents">
+      <ul>
+<li><a class="reference internal" href="#">Ask Assistant &amp; RAG Integration</a><ul>
+<li><a class="reference internal" href="#trigger-shortcut-and-responsive-drawer-behavior">Trigger, Shortcut, and Responsive Drawer Behavior</a></li>
+<li><a class="reference internal" href="#html-theme-options-reference"><code class="docutils literal notranslate"><span class="pre">html_theme_options</span></code> Reference</a><ul>
+<li><a class="reference internal" href="#example-conf-py-configuration">Example <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> Configuration</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#default-request-and-response-json-schema">Default Request and Response JSON Schema</a><ul>
+<li><a class="reference internal" href="#request-body">Request Body</a></li>
+<li><a class="reference internal" href="#response-body">Response Body</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#minimal-fastapi-python-rag-backend-example">Minimal FastAPI / Python RAG Backend Example</a></li>
+<li><a class="reference internal" href="#custom-js-hook-window-mohtatassistantadapter">Custom JS Hook: <code class="docutils literal notranslate"><span class="pre">window.MohtatAssistantAdapter</span></code></a></li>
+<li><a class="reference internal" href="#security-best-practices">Security Best Practices</a></li>
+</ul>
+</li>
+</ul>
+
+    </nav>
+  </div>
+</aside>
+  </div>
+
+  <div class="mht-backdrop" id="mht-backdrop" aria-hidden="true"></div>
+    <div class="mht-search-modal" id="mht-search-modal" role="dialog" aria-modal="true" aria-labelledby="mht-search-modal-label" hidden>
+  <div class="mht-search-modal-backdrop" data-mht-close-search></div>
+  <div class="mht-search-modal-dialog">
+    <span id="mht-search-modal-label" class="mht-sr-only">Search documentation</span>
+    <form class="mht-search-modal-form" id="mht-search-modal-form" action="../search.html" method="get" role="search">
+      <div class="mht-search-modal-input-row">
+        <svg class="mht-search-modal-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search"
+               name="q"
+               id="mht-search-modal-input"
+               class="mht-search-modal-input"
+               placeholder="Search..."
+               autocomplete="off"
+               aria-label="Search documentation">
+        <span class="mht-kbd-combo mht-search-modal-kbd" aria-hidden="true">
+          <kbd class="mht-kbd" data-mht-mod-key>⌘</kbd>
+          <span class="mht-kbd-plus">+</span>
+          <kbd class="mht-kbd">K</kbd>
+        </span>
+      </div>
+    </form>
+
+    <div class="mht-search-modal-results" id="mht-search-modal-results" hidden></div>
+  </div>
+</div>
+    <div class="mht-assistant-backdrop" id="mht-assistant-backdrop" data-mht-close-assistant aria-hidden="true"></div>
+
+<aside class="mht-assistant-drawer"
+       id="mht-assistant-drawer"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Ask Assistant"
+       aria-hidden="true"
+       tabindex="-1">
+  <div class="mht-assistant-header">
+    <div class="mht-assistant-title-wrap">
+      <svg class="mht-assistant-header-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+        <path d="M5 19l1-2.5L8.5 15 6 14l-1-2.5L4 14l-2.5 1L4 16.5 5 19z"></path>
+      </svg>
+      <h2 class="mht-assistant-title" id="mht-assistant-title">Ask Assistant</h2>
+    </div>
+    <div class="mht-assistant-header-actions">
+      <button type="button"
+              class="mht-icon-btn mht-assistant-clear-btn"
+              id="mht-assistant-clear"
+              aria-label="Clear chat"
+              title="Clear chat"
+              disabled>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+          <path d="M10 11v6"></path>
+          <path d="M14 11v6"></path>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+        </svg>
+      </button>
+      <button type="button"
+              class="mht-icon-btn mht-assistant-close-btn"
+              id="mht-assistant-close"
+              data-mht-close-assistant
+              aria-label="Close assistant"
+              title="Close (Esc)">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mht-assistant-messages"
+       id="mht-assistant-messages"
+       role="log"
+       aria-live="polite"
+       aria-relevant="additions"></div>
+
+  <div class="mht-assistant-footer">
+    <form class="mht-assistant-form" id="mht-assistant-form">
+      <div class="mht-assistant-input-wrap">
+        <textarea id="mht-assistant-input"
+                  class="mht-assistant-input"
+                  rows="1"
+                  placeholder="Ask a question about the docs..."
+                  aria-label="Ask a question about the docs..."></textarea>
+        <button type="submit"
+                id="mht-assistant-send"
+                class="mht-assistant-send-btn"
+                aria-label="Send message"
+                title="Send (Enter)"
+                disabled>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </form>
+    <p class="mht-assistant-disclaimer" id="mht-assistant-disclaimer">AI answers may be inaccurate. Verify with the documentation.</p>
+  </div>
+</aside>
+
+<script type="application/json" id="mht-assistant-config">{"disclaimer": "AI answers may be inaccurate. Verify with the documentation.", "docsConfigUrl": "", "enabled": true, "endpoint": "", "headers": {}, "placeholder": "Ask a question about the docs...", "project": "mohtat-sphinx-theme", "starterPrompts": [], "title": "Ask Assistant"}</script>
+  <script src="../_static/js/theme.js" defer></script>
+  <script src="../_static/js/ask-assistant.js" defer></script>
+</body>
+</html>

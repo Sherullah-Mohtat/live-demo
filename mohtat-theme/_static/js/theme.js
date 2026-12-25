@@ -30,6 +30,13 @@
       qsa('[data-mht-mod-key]').forEach(function (el) {
         el.textContent = 'Ctrl';
       });
+      qsa('[data-mht-mod-plus]').forEach(function (el) {
+        el.removeAttribute('hidden');
+      });
+      qsa('[data-mht-open-assistant]').forEach(function (el) {
+        el.setAttribute('aria-label', 'Ask Assistant (Ctrl+I)');
+        el.setAttribute('title', 'Ask Assistant (Ctrl+I)');
+      });
     }
   }
 
